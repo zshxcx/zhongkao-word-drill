@@ -198,13 +198,185 @@ footer{margin-top:26px; text-align:center; color:#9aa3b2; font-size:12px; line-h
   font-size:13px; letter-spacing:2px; opacity:0; animation:fadeIn .8s ease 2.4s forwards, blink 1.6s ease 3.2s infinite}
 @keyframes fadeIn{to{opacity:1}}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* ===== 玻璃皮肤（预览版 glass.html） ===== */
+:root{--glass:rgba(255,255,255,.56); --glass-line:rgba(255,255,255,.78);
+  --glass-shadow:0 20px 52px rgba(58,70,150,.16)}
+body{background:
+  radial-gradient(900px 620px at 10% 6%, rgba(129,140,248,.38), transparent 62%),
+  radial-gradient(760px 560px at 90% 10%, rgba(192,132,252,.32), transparent 62%),
+  radial-gradient(720px 640px at 72% 94%, rgba(96,165,250,.28), transparent 62%),
+  linear-gradient(160deg,#e9ecfb 0%,#f4f0fb 48%,#eaf3fb 100%);
+  background-attachment:fixed; letter-spacing:.1px}
+h1{font-size:21px; font-weight:700; letter-spacing:.5px}
+h1 .logo{width:24px; height:24px; border-radius:8px; box-shadow:0 4px 12px rgba(92,107,246,.3)}
+.sub, .prog-text, .stats3, .quiz-label, .phon-legend, .text-legend,
+.sp-roundbar, .score-tip, .heard-line, .auto-row, .cal-label, .text-best, .tx-errors{color:rgba(60,68,96,.62)}
+.quiz-label{font-size:12px; letter-spacing:.5px}
+/* 玻璃容器：半透明 + 磨砂模糊 + 高光描边 */
+.panel, .goalbar, .tabs, .sp-custom, .word-pop, .text-body, .tip-banner,
+.speak-warn, .sp-finish, #toast{
+  background:var(--glass);
+  border:1.5px solid var(--glass-line);
+  -webkit-backdrop-filter:blur(26px) saturate(180%);
+  backdrop-filter:blur(26px) saturate(180%);
+  box-shadow:var(--glass-shadow), inset 0 1px 0 rgba(255,255,255,.9);
+  border-radius:24px;
+}
+.panel{padding:26px 26px}
+.goalbar{padding:10px 16px; border-radius:18px; margin:14px 0}
+.tabs{padding:6px; border-radius:18px; gap:6px; background:rgba(255,255,255,.42)}
+.tabs button{border-radius:14px; font-size:14px}
+.tabs button.active{background:linear-gradient(135deg,rgba(79,110,247,.92),rgba(124,92,246,.92));
+  box-shadow:0 8px 22px rgba(92,107,246,.32), inset 0 1px 0 rgba(255,255,255,.4)}
+/* 玻璃胶囊按钮 */
+.btn{background:rgba(255,255,255,.58); border:1px solid rgba(255,255,255,.85); border-radius:14px;
+  -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
+  box-shadow:0 5px 16px rgba(80,90,160,.10), inset 0 1px 0 rgba(255,255,255,.85);
+  color:var(--ink); transition:.18s}
+.btn:hover{background:rgba(255,255,255,.85); border-color:rgba(124,92,246,.45); color:var(--brand)}
+.btn.primary{background:linear-gradient(135deg,rgba(79,110,247,.94),rgba(124,92,246,.94));
+  color:#fff; border-color:rgba(255,255,255,.38);
+  box-shadow:0 10px 24px rgba(92,107,246,.3), inset 0 1px 0 rgba(255,255,255,.35)}
+.btn.primary:hover{color:#fff}
+.btn.ok, .btn.bad{background:rgba(255,255,255,.62)}
+.btn.marked{background:rgba(247,245,255,.7)}
+/* 输入框 / 进度 / 弹层 */
+input[type=text], select, .sp-custom input[type=number], .cd input[type=date]{
+  background:rgba(255,255,255,.6); border:1.5px solid rgba(255,255,255,.85);
+  -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
+  box-shadow:inset 0 1px 2px rgba(60,70,140,.06); border-radius:14px}
+input[type=text]:focus{border-color:rgba(124,92,246,.7)}
+.progress, .goal-track{background:rgba(255,255,255,.55); box-shadow:inset 0 1px 2px rgba(60,70,140,.08)}
+.cal i{background:rgba(255,255,255,.65)}
+.score-num, .sp-count .num{filter:drop-shadow(0 6px 14px rgba(92,107,246,.22))}
+.phon-line .ph.ok{background:rgba(220,252,231,.85)} .phon-line .ph.bad{background:rgba(254,226,226,.85)}
+.tw.near{background:rgba(254,226,226,.85)} .tw.bad{background:rgba(229,231,235,.8)}
+.word-pop{background:rgba(255,255,255,.82)}
+.intro-badge{background:rgba(255,255,255,.2); border:1px solid rgba(255,255,255,.45);
+  -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px)}
+footer{color:rgba(60,68,96,.5); font-size:11.5px}
+
+
+/* ===== 雾蒙蒙磨砂增强 ===== */
+:root{--glass:rgba(255,255,255,.42); --glass-line:rgba(255,255,255,.92);
+  --glass-shadow:0 26px 64px rgba(58,70,150,.18), 0 3px 12px rgba(58,70,150,.06)}
+body{background:
+  radial-gradient(1100px 780px at 6% 2%, rgba(139,150,255,.42), transparent 66%),
+  radial-gradient(980px 700px at 96% 6%, rgba(202,146,255,.36), transparent 66%),
+  radial-gradient(900px 760px at 82% 100%, rgba(110,180,255,.34), transparent 66%),
+  radial-gradient(760px 620px at 18% 88%, rgba(255,178,224,.22), transparent 68%),
+  linear-gradient(160deg,#eef0fc 0%,#f6f2fc 46%,#edf4fc 100%);
+  background-attachment:fixed}
+/* 一层柔白的雾，压低对比度，做出磨砂玻璃后的朦胧感 */
+body::before{content:''; position:fixed; inset:-20%; z-index:-1; pointer-events:none;
+  background:
+    radial-gradient(600px 460px at 28% 24%, rgba(255,255,255,.72), transparent 70%),
+    radial-gradient(680px 520px at 76% 70%, rgba(255,255,255,.62), transparent 72%),
+    linear-gradient(180deg, rgba(255,255,255,.34), rgba(255,255,255,.18));
+  filter:blur(70px)}
+/* 细腻磨砂颗粒 */
+#fog{position:fixed; inset:0; z-index:998; pointer-events:none; opacity:.055; mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.panel{background:linear-gradient(155deg, rgba(255,255,255,.58), rgba(255,255,255,.30));
+  -webkit-backdrop-filter:blur(36px) saturate(155%) brightness(1.04);
+  backdrop-filter:blur(36px) saturate(155%) brightness(1.04);
+  border:1.5px solid var(--glass-line);
+  box-shadow:var(--glass-shadow), inset 0 1.5px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(255,255,255,.35)}
+.goalbar, .tabs, .sp-custom, .word-pop, .text-body, .tip-banner, .speak-warn, #toast{
+  -webkit-backdrop-filter:blur(32px) saturate(155%);
+  backdrop-filter:blur(32px) saturate(155%);
+  background:linear-gradient(155deg, rgba(255,255,255,.56), rgba(255,255,255,.30))}
+.btn{-webkit-backdrop-filter:blur(18px) saturate(155%); backdrop-filter:blur(18px) saturate(155%);
+  background:rgba(255,255,255,.52)}
+.card-word, .answer-box{background:rgba(255,255,255,.34);
+  -webkit-backdrop-filter:blur(22px) saturate(150%); backdrop-filter:blur(22px) saturate(150%);
+  border:1px solid rgba(255,255,255,.72); box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
+
+/* ===== 每个板块顶部的「自动朗读」开关 ===== */
+.auto-switch{display:flex; align-items:center; gap:12px; margin:0 0 18px; padding:9px 15px;
+  border-radius:16px; background:linear-gradient(155deg,rgba(255,255,255,.60),rgba(255,255,255,.32));
+  border:1.5px solid rgba(255,255,255,.9);
+  -webkit-backdrop-filter:blur(20px) saturate(160%); backdrop-filter:blur(20px) saturate(160%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95), 0 8px 22px rgba(80,90,160,.09)}
+.sw-t{font-size:13.5px; font-weight:700; color:rgba(38,46,78,.86); letter-spacing:.3px}
+.sw-state{margin-left:auto; font-size:12px; color:rgba(60,68,96,.58)}
+.sw{position:relative; display:inline-block; width:50px; height:29px; flex:none}
+.sw input{position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer; z-index:2}
+.sw i{position:absolute; inset:0; border-radius:99px; background:rgba(255,255,255,.78);
+  border:1.5px solid rgba(255,255,255,.95); box-shadow:inset 0 2px 6px rgba(60,70,140,.16); transition:.28s}
+.sw i:after{content:''; position:absolute; width:23px; height:23px; left:2px; top:1.5px; border-radius:50%;
+  background:#fff; box-shadow:0 3px 9px rgba(60,70,140,.28); transition:.28s cubic-bezier(.3,1.4,.5,1)}
+.sw input:checked + i{background:linear-gradient(135deg,#4f6ef7,#7c5cf6); border-color:rgba(255,255,255,.7)}
+.sw input:checked + i:after{transform:translateX(21px)}
+.sw input:focus-visible + i{outline:2px solid #7c5cf6; outline-offset:2px}
+
+/* ===== 开场：手写 A B C ===== */
+#intro{background:
+  radial-gradient(760px 560px at 20% 18%, rgba(255,255,255,.20), transparent 68%),
+  radial-gradient(700px 520px at 82% 82%, rgba(190,160,255,.38), transparent 70%),
+  linear-gradient(140deg,#6b7cf8 0%,#8a6bf5 52%,#a86bf0 100%)}
+#intro::after{content:''; position:fixed; inset:0; pointer-events:none; opacity:.10;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.intro-glow{width:580px; height:580px; background:radial-gradient(circle,rgba(255,255,255,.30) 0%,transparent 68%)}
+.intro-hand{position:relative; width:520px; height:190px; margin-bottom:6px;
+  opacity:0; animation:fadeIn .5s ease .1s forwards; transform:rotate(-3deg)}
+.hw-path{fill:none; stroke:#fff; stroke-width:7.5; stroke-linecap:round; stroke-linejoin:round;
+  stroke-dasharray:var(--len,600); stroke-dashoffset:var(--len,600);
+  filter:drop-shadow(0 5px 14px rgba(255,255,255,.4))}
+.hw-path.write{animation:hwWrite var(--dur,.62s) cubic-bezier(.38,.02,.32,1) var(--delay,0s) forwards}
+@keyframes hwWrite{to{stroke-dashoffset:0}}
+.intro-title{display:none}
+.intro-sub{animation:fadeIn .8s ease 3.15s forwards; font-size:14px; letter-spacing:6px}
+.intro-badges{animation:fadeIn .8s ease 3.4s forwards}
+.intro-skip{animation:fadeIn .8s ease 3.9s forwards, blink 1.6s ease 4.3s infinite}
+.intro-badge{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.5);
+  -webkit-backdrop-filter:blur(16px) saturate(150%); backdrop-filter:blur(16px) saturate(150%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+
+
+/* ===== 每日五项打卡 / 实时时钟 / 补打卡 ===== */
+.goalbar{display:block; padding:12px 18px; border-radius:20px}
+.goal-main{display:flex; align-items:center; gap:14px; flex-wrap:wrap}
+.goal-tasks{display:flex; gap:8px; flex-wrap:wrap; margin-top:11px}
+.task{font-size:12.5px; padding:5px 12px; border-radius:99px;
+  background:linear-gradient(155deg,rgba(255,255,255,.62),rgba(255,255,255,.36));
+  border:1.5px solid rgba(255,255,255,.9); color:rgba(60,68,96,.78);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9); white-space:nowrap}
+.task b{color:var(--ink); font-weight:700}
+.task.done{background:linear-gradient(135deg,rgba(34,197,94,.22),rgba(34,197,94,.10));
+  border-color:rgba(34,197,94,.5); color:#16794a}
+.task.done b{color:#0f6b3f}
+.goal-cal{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-top:11px}
+.clock{font-size:12.5px; color:rgba(60,68,96,.7); font-variant-numeric:tabular-nums; white-space:nowrap}
+.makeup{font-size:12.5px; color:#a4530b; display:inline-flex; align-items:center; gap:8px;
+  background:rgba(255,247,230,.8); border:1.5px solid rgba(255,196,110,.7);
+  border-radius:99px; padding:4px 6px 4px 12px;
+  -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px)}
+.makeup-btn{font-size:12px !important; padding:3px 11px !important; min-height:0 !important;
+  border-radius:99px !important; background:rgba(255,255,255,.85) !important}
+
 </style>
 </head>
 <body>
+<div id="fog" aria-hidden="true"></div>
 <!-- 开场动画 -->
 <div id="intro" title="点击进入" aria-hidden="true">
   <div class="intro-glow"></div>
-  <div class="intro-icon">🔤</div>
+  <svg class="intro-hand" viewBox="0 0 340 124" aria-label="A B C 依次手写出现">
+    <g transform="translate(10,4) rotate(-6 50 55)">
+      <path class="hw-path" d="M 12 92 C 24 66, 38 36, 50 12 C 62 36, 76 66, 90 92"/>
+      <path class="hw-path" d="M 26 62 C 40 58, 62 58, 77 62"/>
+    </g>
+    <g transform="translate(124,4) rotate(3 50 55)">
+      <path class="hw-path" d="M 20 10 C 19 40, 19 66, 20 92"/>
+      <path class="hw-path" d="M 20 12 C 46 6, 64 14, 62 30 C 61 43, 42 50, 20 50"/>
+      <path class="hw-path" d="M 20 50 C 48 46, 76 54, 74 71 C 72 88, 46 96, 20 92"/>
+    </g>
+    <g transform="translate(232,4) rotate(-4 45 55)">
+      <path class="hw-path" d="M 86 24 C 72 10, 44 8, 28 26 C 10 46, 10 74, 30 90 C 48 104, 74 94, 88 78"/>
+    </g>
+  </svg>
   <div class="intro-title" id="introTitle"></div>
   <div class="intro-sub">背 词 · 跟 读 · 拼 写</div>
   <div class="intro-badges">
@@ -214,23 +386,30 @@ footer{margin-top:26px; text-align:center; color:#9aa3b2; font-size:12px; line-h
     <span class="intro-badge">🎤 听说</span>
     <span class="intro-badge">📖 课文</span>
   </div>
-  <div class="intro-skip">点击任意处进入 →</div>
+  <div class="intro-skip">点击进入</div>
 </div>
 
 <div class="wrap">
   <header>
     <h1><span class="logo" aria-hidden="true"></span>中考高频词 · 跟读拼写</h1>
-    <span class="sub">2000 个课标词汇 · 跟读 → 默写 → 听写 → 听说 → 课文</span>
+    <span class="sub">2000 词</span>
   </header>
   <div class="tip-banner" id="tipBanner" role="alert">💡 如果点击朗读没有声音：本浏览器可能缺少英文语音包。macOS/iPhone 请到「系统设置 → 辅助功能 → 朗读内容」添加 English (US) 语音；或改用 Safari 打开本页面。</div>
 
   <!-- 今日目标 / 打卡 -->
   <div class="goalbar" id="goalbar">
-    <span>🎯 今日已打卡 <b id="goalDone">0</b> / <b id="goalTarget">20</b> 词</span>
-    <span class="goal-track" role="progressbar" aria-label="今日打卡进度" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" id="goalTrack"><i id="goalFill"></i></span>
-    <span>🔥 连续 <b id="streakNow">0</b> 天 · 累计 <b id="streakTotal">0</b> 天</span>
-    <span class="cd">⏳ 距中考 <b id="cdDays">180</b> 天 <input type="date" id="cdDate" aria-label="设置中考日期，修改倒计时" title="设置中考日期"></span>
-    <span class="cal" id="cal" aria-label="最近28天打卡记录"></span>
+    <div class="goal-main">
+      <span>🎯 今日 <b id="goalDone">0</b> / <b id="goalTarget">5</b> 项</span>
+      <span class="goal-track" role="progressbar" aria-label="今日任务进度" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="goalTrack"><i id="goalFill"></i></span>
+      <span>🔥 连续 <b id="streakNow">0</b> 天 · 累计 <b id="streakTotal">0</b> 天</span>
+      <span class="clock" id="nowClock" aria-live="off">🕐 —</span>
+      <span class="cd">⏳ 距中考 <b id="cdDays">180</b> 天 <input type="date" id="cdDate" aria-label="设置中考日期，修改倒计时" title="设置中考日期"></span>
+    </div>
+    <div class="goal-tasks" id="goalTasks" aria-label="今日五项打卡任务"></div>
+    <div class="goal-cal">
+      <span class="cal" id="cal" aria-label="最近28天打卡记录"></span>
+      <span class="makeup" id="makeupBox" style="display:none"></span>
+    </div>
   </div>
 
   <div class="controls">
@@ -250,6 +429,11 @@ footer{margin-top:26px; text-align:center; color:#9aa3b2; font-size:12px; line-h
   <!-- 跟读 -->
   <section class="mode active" id="mode-read" role="tabpanel" aria-label="纯跟读模式">
     <div class="panel">
+      <div class="auto-switch">
+        <span class="sw-t">自动朗读</span>
+        <span class="sw-state" id="swState-read">关</span>
+        <label class="sw" aria-label="read 模式自动朗读开关"><input type="checkbox" id="sw-read"><i></i></label>
+      </div>
       <div class="card-word">
         <div class="w" id="rWord">—</div>
         <div class="p" id="rPhon"></div>
@@ -272,7 +456,7 @@ footer{margin-top:26px; text-align:center; color:#9aa3b2; font-size:12px; line-h
         <label><input type="checkbox" id="rAuto"> 连续自动跟读</label>
         <span>间隔</span>
         <select id="rInterval" aria-label="自动跟读间隔"><option value="3000">3 秒</option><option value="4000" selected>4 秒</option><option value="6000">6 秒</option><option value="8000">8 秒</option></select>
-        <span style="width:100%;text-align:center;margin-top:2px">听到发音后，大声跟读 2 遍 ✦</span>
+        <span style="width:100%;text-align:center;margin-top:2px">跟读 2 遍</span>
       </div>
       <div class="progress" role="progressbar" aria-label="跟读进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="rBarWrap"><i id="rBar"></i></div>
       <div class="prog-text" id="rProg"></div>
@@ -282,12 +466,17 @@ footer{margin-top:26px; text-align:center; color:#9aa3b2; font-size:12px; line-h
   <!-- 默写 -->
   <section class="mode" id="mode-spell" role="tabpanel" aria-label="默写模式">
     <div class="panel">
-      <div class="quiz-label">看中文释义和音标，拼写单词（Enter 检查 / 下一词）</div>
+      <div class="auto-switch">
+        <span class="sw-t">自动朗读</span>
+        <span class="sw-state" id="swState-spell">关</span>
+        <label class="sw" aria-label="spell 模式自动朗读开关"><input type="checkbox" id="sw-spell"><i></i></label>
+      </div>
+      <div class="quiz-label">看释义，拼写单词</div>
       <div class="answer-box">
         <div class="hint-cn" id="sMean">—</div>
         <div class="hint-p" id="sPhon"></div>
       </div>
-      <input type="text" id="sInput" placeholder="在此拼写英文单词" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="默写输入框">
+      <input type="text" id="sInput" placeholder="拼写单词" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="默写输入框">
       <div class="feedback" id="sFeed" aria-live="polite"></div>
       <div class="btns">
         <button class="btn primary" id="sCheck">✅ 检查</button>
@@ -303,7 +492,12 @@ footer{margin-top:26px; text-align:center; color:#9aa3b2; font-size:12px; line-h
   <!-- 听写 -->
   <section class="mode" id="mode-listen" role="tabpanel" aria-label="听写模式">
     <div class="panel">
-      <div class="quiz-label">只听发音，拼写单词（可反复播放，Enter 检查 / 下一词）</div>
+      <div class="auto-switch">
+        <span class="sw-t">自动朗读</span>
+        <span class="sw-state" id="swState-listen">关</span>
+        <label class="sw" aria-label="listen 模式自动朗读开关"><input type="checkbox" id="sw-listen"><i></i></label>
+      </div>
+      <div class="quiz-label">听发音，拼写单词</div>
       <div class="answer-box">
         <div class="big" aria-hidden="true">🎧</div>
         <div style="margin-top:8px"><button class="btn primary" id="lPlay" aria-label="播放发音，可重复听">🔊 再听一次</button>
@@ -311,7 +505,7 @@ footer{margin-top:26px; text-align:center; color:#9aa3b2; font-size:12px; line-h
         <div style="margin-top:12px"><button class="btn" id="lHint" aria-label="显示或隐藏中文意思">💡 提示中文意思</button></div>
         <div class="hint-cn" id="lMean" style="visibility:hidden"></div>
       </div>
-      <input type="text" id="lInput" placeholder="听发音，拼写单词" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="听写输入框">
+      <input type="text" id="lInput" placeholder="拼写单词" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="听写输入框">
       <div class="feedback" id="lFeed" aria-live="polite"></div>
       <div class="btns">
         <button class="btn primary" id="lCheck">✅ 检查</button>
@@ -326,7 +520,12 @@ footer{margin-top:26px; text-align:center; color:#9aa3b2; font-size:12px; line-h
   <!-- 听说 -->
   <section class="mode" id="mode-speak" role="tabpanel" aria-label="听说模式：听示范、跟读、按音标评分">
     <div class="panel">
-      <div class="quiz-label">① 进来自动播示范 → ② 倒计时 3 秒 → ③ 自动开麦录 3 秒 → ④ 打分 → 自动下一词（10 词一组）</div>
+      <div class="auto-switch">
+        <span class="sw-t">自动朗读</span>
+        <span class="sw-state" id="swState-speak">关</span>
+        <label class="sw" aria-label="speak 模式自动朗读开关"><input type="checkbox" id="sw-speak"><i></i></label>
+      </div>
+      <div class="quiz-label">示范 → 3 秒准备 → 录 3 秒 → 打分</div>
       <div class="sp-roundbar" id="spRoundBar"></div>
       <div class="speak-head">
         <div class="w" id="spWord">—</div>
@@ -334,7 +533,7 @@ footer{margin-top:26px; text-align:center; color:#9aa3b2; font-size:12px; line-h
         <div class="lv" id="spLv"></div>
       </div>
       <div class="phon-line" id="spPhon" aria-label="单词音标，读准的音标显示绿色，不准的显示红色"></div>
-      <div class="phon-legend">🟩 绿色 = 读得准　🟥 红色 = 需要纠正</div>
+      <div class="phon-legend">🟩 准　🟥 待纠正</div>
       <div class="sp-count" id="spCount" aria-live="polite"><div class="num" id="spCountNum">3</div><div class="cap" id="spCountCap">秒后自动打开麦克风</div></div>
       <div class="sp-recbar" id="spRecBar" aria-live="polite"><span class="mic-dot"></span><span class="t" id="spRecTimer">3 s</span><span style="font-size:13px;color:var(--sub)">正在录音，大声读出来</span></div>
       <div class="speak-status" id="spStatus" aria-live="polite"></div>
@@ -380,7 +579,7 @@ footer{margin-top:26px; text-align:center; color:#9aa3b2; font-size:12px; line-h
   <!-- 课文跟读 -->
   <section class="mode" id="mode-text" role="tabpanel" aria-label="课文跟读模式：听课文、跟读录音、逐词打分">
     <div class="panel">
-      <div class="quiz-label">📖 听一遍课文 → 大声跟读 → 逐词打分（录音最长 90 秒，课文可反复播放（示范默认慢速））</div>
+      <div class="quiz-label">听课文 → 跟读 → 逐词打分</div>
       <div class="controls" style="margin:0 0 12px">
         <select id="textSel" aria-label="选择课文"></select>
         <span class="text-best" id="txBest"></span>
@@ -388,7 +587,7 @@ footer{margin-top:26px; text-align:center; color:#9aa3b2; font-size:12px; line-h
       <div class="text-title" id="txTitle"></div>
       <div class="text-zh" id="txZh"></div>
       <div class="text-body" id="txBody" aria-label="课文正文，读对的词显示绿色，发音有问题的显示红色，读错或漏读的显示黑色"></div>
-      <div class="text-legend">🟩 读对　🟥 发音有问题　⬛ 读错/漏读</div>
+      <div class="text-legend">🟩 对　🟥 发音　⬛ 错/漏</div>
       <div class="speak-status" id="txStatus" aria-live="polite"></div>
       <div class="word-pop" id="wordPop" role="dialog" aria-label="单词词性、中文与发音">
         <button class="wp-close" id="wpClose" aria-label="关闭单词释义">×</button>
@@ -424,15 +623,7 @@ footer{margin-top:26px; text-align:center; color:#9aa3b2; font-size:12px; line-h
     </div>
   </section>
 
-  <footer>
-    📕 错题本按艾宾浩斯记忆曲线排序，到期的单词优先复习；连续答对会提升熟练度。<br>
-    ✍️ 答错后可点「重新输入」再试一次；进度与打卡保存在本机浏览器中。<br>
-    🔊 发音使用系统自带语音（Web Speech API），推荐 Safari / Edge。<br>
-    🎤 听说评分用浏览器语音识别，按音标逐段标绿/红；需要允许麦克风，Chrome / Edge 上效果最好。<br>
-    🔟 听说 10 词一组、每轮 20 词：进来自动播示范 → 3 秒准备 → 自动录 3 秒；读不对时点「下一词 →」收进纠错本（错题本），下次进来从新词继续；「🎯 自己改起点 / 词数」可手动调整。<br>
-    📖 课文跟读录音最长 90 秒，逐词标出读对（绿）、发音有问题（红）、读错或漏读（黑）。<br>
-    📚 词库依据《义务教育英语课程标准（2022 年版）》三级约 1600 词，现收录 2000 词（含音标与释义，据公开中考词表整理）；课文选自新人教版（2024）九年级上册/下册 Section B 1b 课文（九上 U1–U8 / 九下 U1–U5）。
-  </footer>
+  <footer>数据保存在本机 · Chrome / Edge 效果最好</footer>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 
@@ -2480,7 +2671,12 @@ UNITS.forEach((u,ui)=>u.words.forEach(([w,p,m])=>{
 
 /* ================= 状态与持久化（兼容旧数据） ================= */
 const LS_KEY='zhongkao-words-v1';
-const GOAL_TARGET=20;
+const GOAL_TARGET=20;   /* 兼容旧字段：答对词数提示用 */
+/* 每日五项打卡任务：跟读20 / 默写10 / 听写15 / 听说20 / 课文1篇 */
+const GOAL_KEYS=['read','spell','listen','speak','text'];
+const DAILY_GOALS={read:20, spell:10, listen:15, speak:20, text:1};
+const GOAL_LABELS={read:'跟读', spell:'默写', listen:'听写', speak:'听说', text:'课文'};
+const GOAL_UNITS={read:'词', spell:'词', listen:'词', speak:'词', text:'篇'};
 const DAY=86400000;
 const REVIEW_DAYS=[1,2,4,7,15,30];   /* 熟练度 0..5 对应的复习间隔（天） */
 function defaultState(){
@@ -2489,7 +2685,10 @@ function defaultState(){
     words:{},                 /* 艾宾浩斯: {word:{lv, due}} */
     today:{date:'', ok:0, ng:0, answered:0, words:{}, celebrated:false},
     total:{ok:0, ng:0, days:[]},
-    randomOrder:null, examDate:'', textIdx:0, textBest:{}, speakRound:20
+    randomOrder:null, examDate:'', textIdx:0, textBest:{}, speakRound:20,
+    startDay:'',
+    auto:{read:false, spell:false, listen:false, speak:false, text:false},
+    makeups:[]
   };
 }
 let unitState=defaultState();
@@ -2509,19 +2708,27 @@ try{
     if(!unitState.textBest||typeof unitState.textBest!=='object') unitState.textBest={};
     if(typeof unitState.textIdx!=='number') unitState.textIdx=0;
     if(typeof unitState.speakRound!=='number') unitState.speakRound=20;
+    unitState.auto=Object.assign({read:false,spell:false,listen:false,speak:false,text:false}, saved.auto||{});
+    if(!Array.isArray(unitState.makeups)) unitState.makeups=[];
+    if(typeof unitState.startDay!=='string') unitState.startDay='';
     if(!unitState.today.words || typeof unitState.today.words!=='object') unitState.today.words={};
+    if(!unitState.today.tasks || typeof unitState.today.tasks!=='object') unitState.today.tasks={};
     /* 旧版字段丢弃（本次统计不再跨会话累积） */
     delete unitState.stats; delete unitState.read.auto;
   }
 }catch(e){ /* 数据损坏时用默认状态重来，页面不报错 */ }
 function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(unitState)); }catch(e){} }
 const $=id=>document.getElementById(id);
+/* 自动朗读总开关：每个板块一个，默认全关；关着时任何自动发声都不发生 */
+const AUTO_MODES=['read','spell','listen','speak'];
+function autoOn(m){ return !!(unitState.auto && unitState.auto[m]); }
+function autoSpeak(m, text, rate, onEnd){ if(autoOn(m)) speak(text, rate, onEnd); }
 function todayKey(){ const n=new Date(); return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0'); }
 /* 每次使用今日数据前检查日期，跨天自动重置 */
 function ensureToday(){
   const k=todayKey();
   if(unitState.today.date!==k){
-    unitState.today={date:k, ok:0, ng:0, answered:0, words:{}, celebrated:false};
+    unitState.today={date:k, ok:0, ng:0, answered:0, words:{}, tasks:{}, celebrated:false};
     save();
   }
 }
@@ -2626,6 +2833,7 @@ function curWord(mode){ const list=currentWords(); return list[getIdx(mode)]||nu
 
 /* 统一的下一词/上一词：循环 + 错题本答对不移位 + 完成提示 */
 function moveNext(mode, speakIt){
+  if(mode==='read') countTask('read',1);
   const list=currentWords();
   if(!list.length){ removedCurrent[mode]=false; renderMode(mode); return; }
   let i=getIdx(mode);
@@ -2690,6 +2898,28 @@ function updateWrongUI(){
 }
 
 /* ================= 打卡 / 目标 ================= */
+function todayTasks(){
+  if(!unitState.today.tasks || typeof unitState.today.tasks!=='object') unitState.today.tasks={};
+  return unitState.today.tasks;
+}
+function taskDone(m){ return Math.min(todayTasks()[m]||0, DAILY_GOALS[m]); }
+function goalsMet(){ return GOAL_KEYS.every(m=>taskDone(m)>=DAILY_GOALS[m]); }
+/* 完成某个板块的一次有效练习 → 计入当天任务；五项全达标才记一天打卡 */
+function countTask(m,n){
+  if(!DAILY_GOALS[m]) return;
+  ensureToday();
+  const t=todayTasks();
+  t[m]=Math.min((t[m]||0)+(n||1), DAILY_GOALS[m]);
+  if(goalsMet() && todayKey()>=checkInStart()){
+    const k=todayKey();
+    if(unitState.total.days.indexOf(k)<0) unitState.total.days.push(k);
+    if(!unitState.today.celebrated){
+      unitState.today.celebrated=true;
+      setTimeout(()=>{ toast('🏆 今日打卡完成！连续 '+calcStreak(true)+' 天，明天继续！'); speak('Well done!'); },350);
+    }
+  }
+  save(); updateGoalUI();
+}
 function recordActivity(w, correct, mode){
   ensureToday();
   const t=unitState.today;
@@ -2697,18 +2927,10 @@ function recordActivity(w, correct, mode){
   if(correct){ t.ok++; t.words[w]=1; } else t.ng++;
   unitState.total.ok+= correct?1:0;
   unitState.total.ng+= correct?0:1;
-  /* 打卡：当天首次正确答词即记一天 */
-  if(correct){
-    const k=todayKey();
-    if(unitState.total.days.indexOf(k)<0){ unitState.total.days.push(k); }
-    if(!t.celebrated && Object.keys(t.words).length>=GOAL_TARGET){
-      t.celebrated=true;
-      setTimeout(()=>{ toast('🏆 今日目标达成！打卡 '+GOAL_TARGET+' 个单词，连续 '+calcStreak(true)+' 天，明天继续！'); speak('Well done!'); },350);
-    }
-  }
-  /* 每完成 20 个答题动作提示一次进度 */
+  /* 每个板块的一次练习算 1 个词；跟读由 moveNext 统一计数，避免重复 */
+  if(mode!=='read') countTask(mode,1);
   if(t.answered%20===0){
-    toast('📊 已练习 '+t.answered+' 次 · 今日打卡 '+Object.keys(t.words).length+'/'+GOAL_TARGET+' 词');
+    toast('📊 已练习 '+t.answered+' 次 · 今日任务 '+GOAL_KEYS.filter(m=>taskDone(m)>=DAILY_GOALS[m]).length+'/'+GOAL_KEYS.length+' 项');
   }
   save(); updateGoalUI(); updateWrongUI();
 }
@@ -2746,16 +2968,68 @@ $('cdDate').addEventListener('change',e=>{
   unitState.examDate=v; save(); updateCountdown();
   toast('📅 中考日期已设为 '+v);
 });
+/* 现在的时间：每秒走，日期每天自动变 */
+function updateClock(){
+  const el=$('nowClock'); if(!el) return;
+  const d=new Date();
+  const wk=['日','一','二','三','四','五','六'][d.getDay()];
+  const p=n=>String(n).padStart(2,'0');
+  el.textContent='🕐 '+dateKey(d).replace(/-/g,'/')+' 周'+wk+' '+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds());
+  el.title='现在的时间（每天自动更新）';
+}
+/* 打卡从「明天」正式开始：今天不算，今天及之前的历史记录一律不参与补齐/统计 */
+function checkInStart(){
+  if(!unitState.startDay){
+    const d=new Date(); d.setDate(d.getDate()+1);
+    unitState.startDay=dateKey(d);
+    const s=unitState.startDay;
+    unitState.total.days=(unitState.total.days||[]).filter(k=>k>=s);
+    unitState.makeups=(unitState.makeups||[]).filter(k=>k>=s);
+    save();
+  }
+  return unitState.startDay;
+}
+/* 上一天没打卡 → 第二天在日历旁边先补齐；起始日之前的日子不补 */
+function pendingMakeup(){
+  const s=checkInStart();
+  const d=new Date(); d.setDate(d.getDate()-1);
+  const k=dateKey(d);
+  if(k<s) return '';                 /* 今天不算，从明天开始才纳入判断 */
+  const set=new Set(unitState.total.days);
+  return set.has(k)?'':k;
+}
+function renderMakeup(){
+  const box=$('makeupBox'); if(!box) return;
+  const k=pendingMakeup();
+  if(!k){ box.style.display='none'; box.innerHTML=''; return; }
+  box.style.display='inline-flex';
+  box.innerHTML='📌 '+k.slice(5).replace('-','/')+' 未打卡 · 先补齐 <button class="btn makeup-btn" id="makeupBtn">补齐</button>';
+  const btn=$('makeupBtn');
+  if(btn) btn.addEventListener('click',()=>{
+    if(unitState.total.days.indexOf(k)<0) unitState.total.days.push(k);
+    if(!Array.isArray(unitState.makeups)) unitState.makeups=[];
+    if(unitState.makeups.indexOf(k)<0) unitState.makeups.push(k);
+    save(); updateGoalUI(); toast('✅ 已补齐 '+k+' 的打卡记录');
+  });
+}
 function updateGoalUI(){
-  ensureToday(); updateCountdown();
-  const done=Object.keys(unitState.today.words).length;
-  $('goalDone').textContent=done;
-  $('goalTarget').textContent=GOAL_TARGET;
-  const pct=Math.min(100, done/GOAL_TARGET*100);
-  $('goalFill').style.width=pct+'%';
+  ensureToday(); updateCountdown(); updateClock(); renderMakeup();
+  const tasks=todayTasks();
+  let met=0, sum=0, total=0;
+  GOAL_KEYS.forEach(m=>{
+    const d=taskDone(m); sum+=d; total+=DAILY_GOALS[m];
+    if(d>=DAILY_GOALS[m]) met++;
+  });
+  $('goalDone').textContent=met;
+  $('goalTarget').textContent=GOAL_KEYS.length;
+  $('goalFill').style.width=Math.min(100, sum/total*100)+'%';
   const track=$('goalTrack');
-  track.setAttribute('aria-valuenow', done);
-  track.setAttribute('aria-valuetext','今日已打卡 '+done+' / '+GOAL_TARGET+' 词');
+  track.setAttribute('aria-valuenow', met);
+  track.setAttribute('aria-valuetext','今日完成 '+met+' / '+GOAL_KEYS.length+' 项打卡任务');
+  $('goalTasks').innerHTML=GOAL_KEYS.map(m=>{
+    const d=taskDone(m), g=DAILY_GOALS[m];
+    return '<span class="task'+(d>=g?' done':'')+'">'+(d>=g?'✅ ':'')+GOAL_LABELS[m]+' <b>'+d+'</b>/'+g+' '+GOAL_UNITS[m]+'</span>';
+  }).join('');
   $('streakNow').textContent=calcStreak(true);
   $('streakTotal').textContent=unitState.total.days.length;
   /* 最近 28 天打卡日历 */
@@ -2763,14 +3037,15 @@ function updateGoalUI(){
   const label=document.createElement('span'); label.className='cal-label'; label.textContent='近28天';
   cal.appendChild(label);
   const set=new Set(unitState.total.days);
+  const mk=new Set(unitState.makeups||[]);
   const tk=todayKey();
   for(let i=27;i>=0;i--){
     const d=new Date(); d.setDate(d.getDate()-i);
-    const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    const k=dateKey(d);
     const cell=document.createElement('i');
     if(set.has(k)) cell.className='on';
     if(k===tk) cell.className=(cell.className?cell.className+' ':'')+'today';
-    cell.title=(set.has(k)?'✅ 已打卡 ':'未打卡 ')+k;
+    cell.title=(set.has(k)?(mk.has(k)?'📌 已补齐 ':'✅ 已打卡 '):'未打卡 ')+k;
     cal.appendChild(cell);
   }
 }
@@ -2838,10 +3113,10 @@ function switchMode(m, silent){
   $('mode-'+m).classList.add('active');
   renderMode(m, false);
   if(m==='spell'){ ensureFocus($('sInput')); }
-  if(m==='listen'){ ensureFocus($('lInput')); const w=curWord('listen'); if(w && !silent) speak(w.w); }
+  if(m==='listen'){ ensureFocus($('lInput')); const w=curWord('listen'); if(w && !silent && autoOn('listen')) speak(w.w); }
   /* 主动切到「听说」时自动开始本轮流水线；刷新恢复模式时不自动朗读 */
-  if(m==='speak' && !silent) startRound();
-  if(m==='text' && !silent) playText();
+  if(m==='speak' && !silent && autoOn('speak')) startRound();
+  if(m==='text' && !silent && autoOn('text')) playText();
 }
 function ensureFocus(el){ setTimeout(()=>{ try{ el.focus(); }catch(e){} },50); }
 function renderMode(m, speakIt){
@@ -2876,7 +3151,7 @@ function renderRead(speakIt){
   $('rWord').textContent=w.w; $('rPhon').textContent=w.p; $('rMean').textContent=w.m;
   $('rLv').textContent='熟练度 '+levelStars(w.w)+dueLabel(w.w);
   setBar('rBar','rBarWrap','rProg','read');
-  if(speakIt) speak(w.w);
+  if(speakIt && autoOn('read')) speak(w.w);
 }
 function stopAuto(){
   if(autoTimer){ clearInterval(autoTimer); autoTimer=null; }
@@ -2884,6 +3159,7 @@ function stopAuto(){
 }
 function startAuto(){
   stopAuto();
+  if(!autoOn('read')) return;
   const ms=+unitState.read.interval||4000;
   autoTimer=setInterval(()=>{
     const list=currentWords();
@@ -2893,7 +3169,7 @@ function startAuto(){
 }
 $('rSpeak').addEventListener('click',()=>{ const w=curWord('read'); if(w) speak(w.w); });
 $('rSlow').addEventListener('click',()=>{ const w=curWord('read'); if(w) speak(w.w, 0.55); });
-$('rPrev').addEventListener('click',()=>{ stopAuto(); movePrev('read'); const w=curWord('read'); if(w) speak(w.w); });
+$('rPrev').addEventListener('click',()=>{ stopAuto(); movePrev('read'); const w=curWord('read'); if(w) autoSpeak('read', w.w); });
 $('rNext').addEventListener('click',()=>{ stopAuto(); moveNext('read', true); });
 $('rEasy').addEventListener('click',()=>{
   stopAuto();
@@ -2969,7 +3245,7 @@ function spellCheckFlow(){
     recordActivity(w.w, true, 'spell');
     $('sFeed').innerHTML='<span class="ok">✅ 正确！</span> <span class="right-word">'+escapeHtml(w.w)+'</span> '+escapeHtml(w.p)
       +'<br><span style="color:var(--sub)">'+(unitState.unit==='wrong'?'已从错题本移出':(getLevel(w.w)>=3?'熟练度 '+levelStars(w.w):'继续加油'))+'</span>';
-    speak(w.w);
+    autoSpeak('spell', w.w);
   }else{
     session.spell.ng++;
     markWrong(w.w);
@@ -2979,7 +3255,7 @@ function spellCheckFlow(){
       +'<br>正确拼写：<span class="right-word">'+escapeHtml(w.w)+'</span> '+escapeHtml(w.p)
       +'<br><span style="color:var(--sub)">已收入错题本，点「🔁 重新输入」再试一次</span>';
     $('sInput').style.borderColor='var(--bad)';
-    speak(w.w, 0.55);
+    autoSpeak('spell', w.w, 0.55);
   }
   $('sInput').disabled=true;
   $('sCheck').textContent='下一词 →';
@@ -3018,7 +3294,7 @@ function renderListen(speakIt){
   $('lRetry').style.display='none';
   setBar('lBar','lBarWrap','lProg','listen');
   $('lStats').innerHTML=statsHtml('listen');
-  if(speakIt!==false) speak(w.w);
+  if(speakIt!==false && autoOn('listen')) speak(w.w);
   ensureFocus($('lInput'));
 }
 function listenCheckFlow(){
@@ -3043,7 +3319,7 @@ function listenCheckFlow(){
       +'<br>正确拼写：<span class="right-word">'+escapeHtml(w.w)+'</span> '+escapeHtml(w.p)
       +'<br><span style="color:var(--sub)">'+escapeHtml(w.m)+' · 已收入错题本，点「🔁 重新输入」再试</span>';
     $('lInput').style.borderColor='var(--bad)';
-    speak(w.w, 0.55);
+    autoSpeak('listen', w.w, 0.55);
   }
   $('lInput').disabled=true;
   $('lCheck').textContent='下一词 →';
@@ -3062,7 +3338,7 @@ $('lRetry').addEventListener('click',()=>{
   $('lCheck').textContent='✅ 检查';
   $('lRetry').style.display='none';
   $('lFeed').innerHTML='<span style="color:var(--sub)">再听一遍，注意每个字母：</span>';
-  const w=curWord('listen'); if(w) speak(w.w, 0.55);
+  const w=curWord('listen'); if(w) autoSpeak('listen', w.w, 0.55);
   ensureFocus($('lInput'));
 });
 $('lInput').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); listenCheckFlow(); }});
@@ -3217,7 +3493,7 @@ function renderRoundBar(){
 function renderSpeakStatus(){
   const p=speakPhase;
   const msgs={
-    idle:'点「▶️ 开始本轮」，或重新点进「听说」，就会自动开跑',
+    idle:'打开上方开关后自动开跑，或点「▶️ 开始本轮」',
     playing:'🔊 正在播放示范… 听清每个音',
     countdown:'示范放完了！'+SP_PREP+' 秒后自动打开麦克风',
     listening:'<span class="mic-dot"></span>正在录音（'+SP_REC+' 秒），马上大声读出来！',
@@ -3907,6 +4183,7 @@ function commitTextScore(heard){
   const idx=textIdx();
   if(score>(unitState.textBest[idx]||0)){ unitState.textBest[idx]=score; save(); }
   updateTextBest();
+  countTask('text',1);
 }
 function textSelfRate(good){
   const t=TEXTS[textIdx()]; if(!t) return;
@@ -3972,13 +4249,14 @@ function init(){
 (function(){
   try{
     const intro=document.getElementById('intro');
-    const titleText='中考高频词 · 跟读拼写';
-    const tEl=document.getElementById('introTitle');
-    [...titleText].forEach((ch,i)=>{
-      const s=document.createElement('span');
-      s.textContent=ch===' '?'\u00A0':ch;
-      s.style.animationDelay=(0.45+i*0.07)+'s';
-      tEl.appendChild(s);
+    /* A B C 依次手写：每笔按真实长度描出，无手、无笔，笔画自己长出来 */
+    const delays=[0.42,0.82, 1.42,1.76,2.08, 2.62];
+    document.querySelectorAll('.hw-path').forEach((path,i)=>{
+      let len=600; try{ len=path.getTotalLength(); }catch(e){}
+      path.style.setProperty('--len', Math.ceil(len)+2);
+      path.style.setProperty('--delay', delays[i]+'s');
+      path.style.setProperty('--dur', (i===5?0.78:0.6)+'s');
+      path.classList.add('write');
     });
     const bubbles=['hello','dream','future','brave','smile','world','music','light','happy','study','trust','spark','energy','quest','glow'];
     for(let i=0;i<16;i++){
@@ -3998,11 +4276,37 @@ function init(){
       setTimeout(()=>intro.classList.add('hidden'),850);
     }
     intro.addEventListener('click',leave);
-    setTimeout(leave,4200);
+    setTimeout(leave,5600);
   }catch(e){
     const el=document.getElementById('intro'); if(el) el.classList.add('hidden');
   }
 })();
+
+/* ================= 自动朗读开关（每个板块第一个控件） ================= */
+(function(){
+  AUTO_MODES.forEach(m=>{
+    const cb=$('sw-'+m); if(!cb) return;
+    const sync=()=>{ cb.checked=autoOn(m); $('swState-'+m).textContent=autoOn(m)?'开':'关'; };
+    sync();
+    cb.addEventListener('change',()=>{
+      unitState.auto[m]=cb.checked; save(); sync();
+      if(!cb.checked){
+        stopSpeak();
+        if(m==='read') stopAuto();
+        if(m==='speak'){ speakFlowReset(); speakPhase='idle'; renderSpeakStatus(); }
+        return;
+      }
+      /* 打开：只有当前正处在这个板块时才立刻读一次，不干扰别的板块 */
+      if(unitState.mode!==m) return;
+      if(m==='read'||m==='listen'){ const w=curWord(m); if(w) speak(w.w); }
+      else if(m==='speak'){ startRound(); }
+    });
+  });
+})();
+
+/* 时钟每秒走；每分钟检查一次跨天，日期/日历/倒计时/补打卡自动更新 */
+setInterval(updateClock,1000);
+setInterval(()=>{ ensureToday(); updateGoalUI(); },60000);
 
 init();
 </script>
