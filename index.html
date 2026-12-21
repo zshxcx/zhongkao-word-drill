@@ -137,9 +137,17 @@ footer{margin-top:26px; text-align:center; color:#9aa3b2; font-size:12px; line-h
 .text-best{font-size:12px; color:var(--sub)}
 .text-title{text-align:center; font-size:19px; font-weight:700; margin:4px 0 12px}
 .text-zh{text-align:center; font-size:13px; color:var(--sub); margin:-8px 0 12px}
-.text-body{background:#fbfcff; border:1px solid var(--line); border-radius:12px; padding:14px 16px; font-size:17px; line-height:2.05}
-.text-body .para{margin:0 0 10px}
-.text-body .para:last-child{margin-bottom:0}
+.text-body{background:#fcfdff; border:1px solid var(--line); border-radius:14px; padding:4px 10px; font-size:17px; line-height:1.95}
+/* 每次跟读单独成卡：一段英文 + 一段中文，段与段之间留白，不再全文堆一起 */
+.text-body .para-card{margin:10px 0; padding:12px 15px 11px; border-radius:12px;
+  background:rgba(255,255,255,.74); border:1px solid rgba(124,92,246,.11)}
+.text-body .para-card:last-child{margin-bottom:6px}
+.para-no{display:block; font-size:11px; font-weight:700; color:rgba(124,92,246,.72); letter-spacing:1px; margin-bottom:3px}
+.text-body .para{line-height:1.95}
+.part-bar{display:flex; align-items:center; justify-content:center; gap:9px; flex-wrap:wrap; margin:0 0 12px}
+.part-info{font-size:13px; color:var(--sub); background:rgba(255,255,255,.55); border:1px solid var(--line);
+  padding:6px 14px; border-radius:99px}
+.part-bar .btn{padding:6px 13px; font-size:12.5px}
 .tw{border-radius:4px; padding:1px 2px; transition:.2s}
 .tw.ok{color:#0f8f3f}
 .tw.near{color:#c81e1e; background:#fee2e2; font-weight:700}
@@ -160,6 +168,9 @@ footer{margin-top:26px; text-align:center; color:#9aa3b2; font-size:12px; line-h
 .wp-mean{font-size:15px; line-height:1.6; margin-bottom:10px}
 .wp-speak{width:100%; font-size:13px}
 .text-legend{text-align:center; font-size:12px; color:var(--sub); margin:10px 0 2px}
+.para-zh{margin:9px 0 0; font-size:12.5px; line-height:1.8; color:rgba(60,68,96,.64);
+  padding:7px 0 0 12px; border-top:1px dashed rgba(124,92,246,.18);
+  border-left:2px solid rgba(124,92,246,.28); letter-spacing:.2px}
 .rec-timer{font-size:14px; font-weight:700; color:var(--bad); align-self:center}
 .tx-errors{text-align:center; font-size:12.5px; color:var(--sub); margin-top:6px; line-height:1.8}
 /* 桌面端优先，不再做窄屏字号压缩 */
@@ -276,7 +287,7 @@ body::before{content:''; position:fixed; inset:-20%; z-index:-1; pointer-events:
     linear-gradient(180deg, rgba(255,255,255,.34), rgba(255,255,255,.18));
   filter:blur(70px)}
 /* 细腻磨砂颗粒 */
-#fog{position:fixed; inset:0; z-index:998; pointer-events:none; opacity:.055; mix-blend-mode:multiply;
+#fog{position:fixed; inset:0; z-index:998; pointer-events:none; opacity:.045;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .panel{background:linear-gradient(155deg, rgba(255,255,255,.58), rgba(255,255,255,.30));
   -webkit-backdrop-filter:blur(36px) saturate(155%) brightness(1.04);
@@ -292,6 +303,10 @@ body::before{content:''; position:fixed; inset:-20%; z-index:-1; pointer-events:
 .card-word, .answer-box{background:rgba(255,255,255,.34);
   -webkit-backdrop-filter:blur(22px) saturate(150%); backdrop-filter:blur(22px) saturate(150%);
   border:1px solid rgba(255,255,255,.72); box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
+/* 性能：长文本容器与大量按钮不再叠加毛玻璃模糊，滚动/打分不再逐帧合成 */
+.text-body{-webkit-backdrop-filter:none; backdrop-filter:none; background:#fcfdff}
+.btn{-webkit-backdrop-filter:none; backdrop-filter:none; background:rgba(255,255,255,.62)}
+.tw{transition:color .16s, background-color .16s}
 
 /* ===== 每个板块顶部的「自动朗读」开关 ===== */
 .auto-switch{display:flex; align-items:center; gap:12px; margin:0 0 18px; padding:9px 15px;
@@ -311,28 +326,68 @@ body::before{content:''; position:fixed; inset:-20%; z-index:-1; pointer-events:
 .sw input:checked + i:after{transform:translateX(21px)}
 .sw input:focus-visible + i{outline:2px solid #7c5cf6; outline-offset:2px}
 
-/* ===== 开场：手写 A B C ===== */
+/* ===== 开场：iOS 开机风，与主界面同一套淡紫蓝玻璃色系 ===== */
 #intro{background:
-  radial-gradient(760px 560px at 20% 18%, rgba(255,255,255,.20), transparent 68%),
-  radial-gradient(700px 520px at 82% 82%, rgba(190,160,255,.38), transparent 70%),
-  linear-gradient(140deg,#6b7cf8 0%,#8a6bf5 52%,#a86bf0 100%)}
-#intro::after{content:''; position:fixed; inset:0; pointer-events:none; opacity:.10;
+  radial-gradient(1100px 780px at 6% 2%, rgba(139,150,255,.42), transparent 66%),
+  radial-gradient(980px 700px at 96% 6%, rgba(202,146,255,.36), transparent 66%),
+  radial-gradient(900px 760px at 82% 100%, rgba(110,180,255,.34), transparent 66%),
+  linear-gradient(160deg,#eef0fc 0%,#f6f2fc 46%,#edf4fc 100%)}
+#intro::after{content:''; position:fixed; inset:0; pointer-events:none; opacity:.05;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.intro-glow{width:580px; height:580px; background:radial-gradient(circle,rgba(255,255,255,.30) 0%,transparent 68%)}
-.intro-hand{position:relative; width:520px; height:190px; margin-bottom:6px;
-  opacity:0; animation:fadeIn .5s ease .1s forwards; transform:rotate(-3deg)}
-.hw-path{fill:none; stroke:#fff; stroke-width:7.5; stroke-linecap:round; stroke-linejoin:round;
-  stroke-dasharray:var(--len,600); stroke-dashoffset:var(--len,600);
-  filter:drop-shadow(0 5px 14px rgba(255,255,255,.4))}
-.hw-path.write{animation:hwWrite var(--dur,.62s) cubic-bezier(.38,.02,.32,1) var(--delay,0s) forwards}
-@keyframes hwWrite{to{stroke-dashoffset:0}}
-.intro-title{display:none}
-.intro-sub{animation:fadeIn .8s ease 3.15s forwards; font-size:14px; letter-spacing:6px}
-.intro-badges{animation:fadeIn .8s ease 3.4s forwards}
-.intro-skip{animation:fadeIn .8s ease 3.9s forwards, blink 1.6s ease 4.3s infinite}
-.intro-badge{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.5);
-  -webkit-backdrop-filter:blur(16px) saturate(150%); backdrop-filter:blur(16px) saturate(150%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+/* 由暗渐亮改成遮罩透明度动画（全屏 filter 动画在老机器上很卡） */
+.boot-veil{position:absolute; inset:0; background:#0d1029; pointer-events:none;
+  animation:bootVeil 2.8s ease forwards}
+@keyframes bootVeil{0%{opacity:1}55%{opacity:.62}100%{opacity:0}}
+.boot-glow{position:absolute; width:760px; height:760px; border-radius:50%; pointer-events:none;
+  background:radial-gradient(circle,rgba(139,150,255,.30) 0%,rgba(124,92,246,.10) 42%,transparent 70%);
+  animation:fadeIn 2.4s ease .5s forwards; opacity:0}
+/* 上方不再是空白方块：一张会发声的单词卡 */
+.boot-mark{position:relative; width:132px; height:132px; border-radius:30px; margin-bottom:14px;
+  background:linear-gradient(155deg,rgba(255,255,255,.74),rgba(255,255,255,.36));
+  border:1.5px solid rgba(255,255,255,.95);
+  -webkit-backdrop-filter:blur(30px) saturate(160%); backdrop-filter:blur(30px) saturate(160%);
+  box-shadow:0 18px 44px rgba(92,107,246,.24), inset 0 1.5px 0 rgba(255,255,255,.95);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  opacity:0; animation:bootMark 1.9s cubic-bezier(.25,.1,.3,1) .55s forwards}
+@keyframes bootMark{0%{opacity:0; transform:scale(.86)}100%{opacity:1; transform:scale(1)}}
+.bm-word{font-size:29px; font-weight:700; letter-spacing:1px; color:#3b4478; line-height:1.1}
+.bm-phon{font-size:12.5px; color:rgba(60,68,96,.66); margin-top:3px}
+.bm-wave{display:flex; align-items:center; gap:3px; height:17px; margin-top:9px}
+.bm-wave i{display:block; width:3px; border-radius:3px;
+  background:linear-gradient(180deg,#4f6ef7,#7c5cf6); transform-origin:center;
+  animation:bmWave .9s ease-in-out infinite alternate}
+.bm-wave i:nth-child(1){height:6px; animation-delay:0s}
+.bm-wave i:nth-child(2){height:11px; animation-delay:.15s}
+.bm-wave i:nth-child(3){height:15px; animation-delay:.3s}
+.bm-wave i:nth-child(4){height:10px; animation-delay:.45s}
+.bm-wave i:nth-child(5){height:7px; animation-delay:.6s}
+@keyframes bmWave{from{transform:scaleY(.55)}to{transform:scaleY(1.35)}}
+.boot-kicker{position:relative; font-size:13px; letter-spacing:4px; color:rgba(38,46,78,.72);
+  opacity:0; animation:bootText 1.3s cubic-bezier(.25,.1,.3,1) 1.15s forwards}
+.boot-welcome{position:relative; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;
+  font-size:52px; font-weight:600; letter-spacing:1px; color:#2b3358; opacity:0; margin-top:12px;
+  text-shadow:0 2px 30px rgba(255,255,255,.95), 0 10px 42px rgba(124,92,246,.18);
+  animation:bootText 1.5s cubic-bezier(.25,.1,.3,1) 1.6s forwards}
+@keyframes bootText{0%{opacity:0; transform:translateY(14px); filter:blur(9px)}
+  100%{opacity:1; transform:translateY(0); filter:blur(0)}}
+.boot-opts{position:relative; display:flex; gap:10px; margin-top:34px; flex-wrap:wrap; justify-content:center}
+.boot-opt{background:rgba(255,255,255,.56); border:1.5px solid rgba(255,255,255,.9);
+  color:rgba(38,46,78,.86); font-size:13.5px; padding:8px 17px; border-radius:99px; opacity:0;
+  -webkit-backdrop-filter:blur(18px) saturate(155%); backdrop-filter:blur(18px) saturate(155%);
+  box-shadow:0 6px 18px rgba(80,90,160,.12), inset 0 1px 0 rgba(255,255,255,.9);
+  animation:bootOpt .7s cubic-bezier(.2,1,.4,1) forwards}
+.boot-opt:first-child{background:linear-gradient(135deg,rgba(79,110,247,.92),rgba(124,92,246,.92));
+  color:#fff; border-color:rgba(255,255,255,.5);
+  box-shadow:0 10px 24px rgba(92,107,246,.28), inset 0 1px 0 rgba(255,255,255,.35)}
+.boot-opt:nth-child(1){animation-delay:2.45s}
+.boot-opt:nth-child(2){animation-delay:2.62s}
+.boot-opt:nth-child(3){animation-delay:2.79s}
+.boot-opt:nth-child(4){animation-delay:2.96s}
+.boot-opt:nth-child(5){animation-delay:3.13s}
+@keyframes bootOpt{0%{opacity:0; transform:translateY(16px) scale(.94)}100%{opacity:1; transform:translateY(0) scale(1)}}
+.boot-hint{position:absolute; bottom:38px; left:50%; transform:translateX(-50%);
+  color:rgba(60,68,96,.68); font-size:13px; letter-spacing:3px; opacity:0; white-space:nowrap;
+  animation:fadeIn .9s ease 3.5s forwards, blink 1.9s ease 4.4s infinite}
 
 
 /* ===== 每日五项打卡 / 实时时钟 / 补打卡 ===== */
@@ -361,32 +416,24 @@ body::before{content:''; position:fixed; inset:-20%; z-index:-1; pointer-events:
 <body>
 <div id="fog" aria-hidden="true"></div>
 <!-- 开场动画 -->
-<div id="intro" title="点击进入" aria-hidden="true">
-  <div class="intro-glow"></div>
-  <svg class="intro-hand" viewBox="0 0 340 124" aria-label="A B C 依次手写出现">
-    <g transform="translate(10,4) rotate(-6 50 55)">
-      <path class="hw-path" d="M 12 92 C 24 66, 38 36, 50 12 C 62 36, 76 66, 90 92"/>
-      <path class="hw-path" d="M 26 62 C 40 58, 62 58, 77 62"/>
-    </g>
-    <g transform="translate(124,4) rotate(3 50 55)">
-      <path class="hw-path" d="M 20 10 C 19 40, 19 66, 20 92"/>
-      <path class="hw-path" d="M 20 12 C 46 6, 64 14, 62 30 C 61 43, 42 50, 20 50"/>
-      <path class="hw-path" d="M 20 50 C 48 46, 76 54, 74 71 C 72 88, 46 96, 20 92"/>
-    </g>
-    <g transform="translate(232,4) rotate(-4 45 55)">
-      <path class="hw-path" d="M 86 24 C 72 10, 44 8, 28 26 C 10 46, 10 74, 30 90 C 48 104, 74 94, 88 78"/>
-    </g>
-  </svg>
-  <div class="intro-title" id="introTitle"></div>
-  <div class="intro-sub">背 词 · 跟 读 · 拼 写</div>
-  <div class="intro-badges">
-    <span class="intro-badge">🔊 纯跟读</span>
-    <span class="intro-badge">✍️ 默写</span>
-    <span class="intro-badge">🎧 听写</span>
-    <span class="intro-badge">🎤 听说</span>
-    <span class="intro-badge">📖 课文</span>
+<div id="intro" title="按任意键进入" aria-hidden="true">
+  <div class="boot-veil"></div>
+  <div class="boot-glow"></div>
+  <div class="boot-mark">
+    <div class="bm-word">word</div>
+    <div class="bm-phon">/wɜːd/</div>
+    <div class="bm-wave"><i></i><i></i><i></i><i></i><i></i></div>
   </div>
-  <div class="intro-skip">点击进入</div>
+  <div class="boot-kicker">中考高频词 · 跟读拼写</div>
+  <div class="boot-welcome">Welcome to</div>
+  <div class="boot-opts">
+    <span class="boot-opt">纯跟读</span>
+    <span class="boot-opt">默写</span>
+    <span class="boot-opt">听写</span>
+    <span class="boot-opt">听说</span>
+    <span class="boot-opt">课文</span>
+  </div>
+  <div class="boot-hint">按任意键进入</div>
 </div>
 
 <div class="wrap">
@@ -579,6 +626,11 @@ body::before{content:''; position:fixed; inset:-20%; z-index:-1; pointer-events:
   <!-- 课文跟读 -->
   <section class="mode" id="mode-text" role="tabpanel" aria-label="课文跟读模式：听课文、跟读录音、逐词打分">
     <div class="panel">
+      <div class="auto-switch">
+        <span class="sw-t">自动播放课文</span>
+        <span class="sw-state" id="swState-text">关</span>
+        <label class="sw" aria-label="text 模式自动播放课文开关"><input type="checkbox" id="sw-text"><i></i></label>
+      </div>
       <div class="quiz-label">听课文 → 跟读 → 逐词打分</div>
       <div class="controls" style="margin:0 0 12px">
         <select id="textSel" aria-label="选择课文"></select>
@@ -586,6 +638,11 @@ body::before{content:''; position:fixed; inset:-20%; z-index:-1; pointer-events:
       </div>
       <div class="text-title" id="txTitle"></div>
       <div class="text-zh" id="txZh"></div>
+      <div class="part-bar" id="txPartBar">
+        <span class="part-info" id="txPartInfo"></span>
+        <button class="btn" id="txPartPrev" aria-label="上一次跟读">◀ 上一次</button>
+        <button class="btn" id="txPartNext" aria-label="下一次跟读">下一次 ▶</button>
+      </div>
       <div class="text-body" id="txBody" aria-label="课文正文，读对的词显示绿色，发音有问题的显示红色，读错或漏读的显示黑色"></div>
       <div class="text-legend">🟩 对　🟥 发音　⬛ 错/漏</div>
       <div class="speak-status" id="txStatus" aria-live="polite"></div>
@@ -2720,7 +2777,7 @@ try{
 function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(unitState)); }catch(e){} }
 const $=id=>document.getElementById(id);
 /* 自动朗读总开关：每个板块一个，默认全关；关着时任何自动发声都不发生 */
-const AUTO_MODES=['read','spell','listen','speak'];
+const AUTO_MODES=['read','spell','listen','speak','text'];
 function autoOn(m){ return !!(unitState.auto && unitState.auto[m]); }
 function autoSpeak(m, text, rate, onEnd){ if(autoOn(m)) speak(text, rate, onEnd); }
 function todayKey(){ const n=new Date(); return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0'); }
@@ -3785,81 +3842,199 @@ document.addEventListener('keydown',e=>{
 /* ================= 课文跟读：不限次播放 → 90 秒录音 → 逐词三色打分 ================= */
 const TEXTS=[
  {title:"九上 U1 · On the Fast Track", zh:"肯尼亚蒙内铁路 · The Changing World", paras:[
-  "In 2017, the new 480-kilometre Mombasa-Nairobi railway was opened.",
-  "Before then, the only transport links between Mombasa, Kenya's main port, and Nairobi, Kenya's capital, were rough roads and an old railway line completed in 1901.",
-  "The old trains were very slow. It took 10 hours to get to Nairobi from Mombasa by train.",
-  "However, the new railway, built with China's help, has already cut the travel time between Mombasa and Nairobi to about five to six hours for passengers.",
-  "Now, more than two million people use it every year."]},
+  "In 2017, the new 480-kilometre Mombasa—Nairobi railway was opened. Before then, the only transport links between Mombasa, Kenya's main port, and Nairobi, Kenya's capital, were rough roads and an old railway line completed in 1901. The old trains were very slow. It took 10 hours to get to Nairobi from Mombasa by train.",
+  "However, the new railway, built with China's help, has already cut the travel time between Mombasa and Nairobi to about five to six hours for passengers. Now, more than two million people use it every year.",
+  "Local Kenyans have benefited a lot from the new railway. A government worker said, \"I'm very happy with the new railway built by our Chinese friends. Many changes have taken place in the town over the last few years, and the people who live here have become rich.\" A businessman said, \"My experience of using the train since 2017 has been good. It is very convenient and doesn't cost much money. I am able to get to places on time and make business deals with ease.\" The railway has also made the transport of food easier. \"It used to take hundreds of lorries to carry food between the two cities, but now it takes only two or three trains,\" said a supermarket manager. As a result, people now have more fresh food to eat.",
+  "Although China and Kenya are far away from each other, the railway shows how different countries can work together to build a better world."
+ ]},
  {title:"九上 U2 · The Inspiring Seed Scientist", zh:"钟扬与种子库 · Inspiring People", paras:[
-  "On 25 September 2017, the scientific world was shaken by the news that Chinese professor Zhong Yang had died in a car accident.",
-  "The well-respected biologist had spent his whole life researching plants and seeds.",
-  "Over the years, he collected many important seeds for China's seed banks.",
-  "These special banks protect all kinds of plant seeds, including the ones we need for food, and they make sure that important plants do not disappear from the world forever."]},
+  "On 25 September 2017, the scientific world was shaken by the news that Chinese professor Zhong Yang had died in a car accident. The well-respected biologist had spent his whole life researching plants and seeds. Over the years, he collected many important seeds for China's seed banks. These special banks protect all kinds of plant seeds, including the ones we need for food, and they make sure that important plants do not disappear from the world forever.",
+  "Zhong Yang was born in 1964. When he was young, he showed a deep love for and a curiosity about the things he studied. He was an excellent student, entering university at the early age of 15. There, he studied radio engineering and later became interested in plants. The research and study of plants, especially the seeds, became the focus of his life after he became a professor at Fudan University.",
+  "It is important for seed banks to include many different kinds of seeds. When Zhong Yang discovered that there was not enough research of the seeds from Xizang, he went there to collect seeds himself. In 2001, he began his travels across Xizang. It was very difficult for him to brave the cold weather and great heights. He sometimes fell sick, but he always continued with his work.",
+  "Zhong Yang knew it was better to include more people when doing important work. He began a programme to find and train local students in field research to become scientists. Together, he and his team collected more than 40 million seeds from around 1,000 types of plants. Their hard work provided the world with lots of new information about the plants in China.",
+  "Zhong Yang left behind more than just a huge collection of seeds. His love for his job and research lives on in his students. He once said, \"My students will continue on the road of scientific exploration, and the seeds we have collected may grow hundreds of years from now.\""
+ ]},
  {title:"九上 U3 · How to Become a Successful Learner", zh:"如何成为成功的学习者 · Smart Learning", paras:[
-  "Everyone has the ability to learn.",
-  "Experts on the science of learning will tell you that anyone can become a successful learner.",
-  "However, many students do not realize this, and they have trouble learning.",
-  "Studies show that the first key to becoming a successful learner is to have a growth mindset.",
-  "This means, in part, believing in yourself. It also means setting goals, taking action, and meeting challenges. People with a growth mindset see mistakes as chances for learning, as they teach us how to improve."]},
+  "Everyone has the ability to learn. Experts on the science of learning will tell you that anyone can become a successful learner. However, many students do not realize this, and they have trouble learning.",
+  "Studies show that the first key to becoming a successful learner is to have a growth mindset. This means, in part, believing in yourself. It also means setting goals, taking action, and meeting challenges. People with a growth mindset see mistakes as chances for learning, as they teach us how to improve.",
+  "Research also shows that practice is important for learning. The more we practise, the better we learn. We learn best by practising new and difficult things. Sometimes it is also important to get guidance from a teacher or a coach. They can show us the right way to practise and give us important feedback and advice.",
+  "In addition, studies show that students learn more when they hang out with other students who are serious about study. First, by being together, students can easily learn from each other. Second, students are challenged to do better by each other. This has been proven to encourage learner growth.",
+  "Successful learners also use the best learning materials they can find. In the 21st century, this means using new technology and resources, not just textbooks. Since there are so many learning materials on the internet, it is important to think carefully and choose wisely what and how you study. Take advantage of the best tools and resources to learn wisely and efficiently.",
+  "Finally, successful learners see learning as part of daily life. It is something they will do even after they leave school, and even when they are old. As you continue on your learning journey, you should try to walk at your own speed and enjoy the trip. Never lose heart. The road ahead of you may be long and may have many mountains and valleys, but it also has great treasure. You will find more joy in living a life with learning!"
+ ]},
  {title:"九上 U4 · How to Boost Your Memory", zh:"如何提高记忆力 · Our Memory", paras:[
   "Would you like to improve your memory? To start with, it is important to understand how memory works.",
-  "There are two main kinds of memory: short-term memory and long-term memory.",
-  "Short-term memory helps you remember things that you may only need for a short time, like phone numbers when you need to make a phone call.",
-  "Long-term memory is the ability to remember things for days, years, or even a lifetime.",
-  "So the real question is: How do you make sure what you learn enters your long-term memory? By using some clever memory techniques and leading a healthy life, you will see some great results. Let's take a look."]},
+  "There are two main kinds of memory: short-term memory and long-term memory. Short-term memory helps you remember things that you may only need for a short time, like phone numbers when you need to make a phone call. Long-term memory is the ability to remember things for days, years, or even a lifetime. So the real question is: How do you make sure what you learn enters your long-term memory? By using some clever memory techniques and leading a healthy life, you will see some great results. Let's take a look.",
+  "First, pay attention. However, you might fail to remember all the details. So, try taking notes by writing down key points. After all, it is easier to remember a summary than every word in a passage.",
+  "Second, use it or lose it. The more you review what you learn, the more likely you will remember it. However, you should not wear out your brain. Try studying for 40 minutes, and then take a break. You can also review information by discussing it with others or by teaching others.",
+  "A third way is to make use of your senses. Create images by using tables, graphs, and mind maps to organize information. You can also create a story with information and view it in your mind like a film. In addition, make use of your other senses. For example, listening to recorded information can be very effective.",
+  "Last but not least, boost your memory by staying healthy.",
+  "· Sleep well. While you sleep, your brain organizes your memories. Bad sleep makes it harder for new information to enter your long-term memory. · Eat well. Your brain needs food like an engine needs fuel. Healthy food and drink will help your brain work much better. · Exercise. A healthy and active body boosts both your memory and your mind. Exercise can also reduce stress and anxiety.",
+  "Many more memory techniques can be found in books or online. Try some different methods to see which ones work best for you. You are sure to improve your memory!"
+ ]},
  {title:"九上 U5 · An Invention That Changed the World", zh:"造纸术 · Power of Ideas", paras:[
-  "Can you imagine a world without books, newspapers, or magazines? All of these things depend on one invention — papermaking.",
-  "It, more than any other invention, was responsible for the rapid spread of information that shaped our modern world.",
-  "In ancient China, many different materials were used to write on, such as animal bones, bronze ware, stones, wood, bamboo, and even silk.",
-  "In the Western Han Dynasty, there was also a very early form of paper made from jute — a fibre that comes from plants.",
-  "However, all of these materials were either difficult to use and store, or very expensive."]},
+  "Can you imagine a world without books, newspapers, or magazines? All of these things depend on one invention — papermaking. It, more than any other invention, was responsible for the rapid spread of information that shaped our modern world.",
+  "In ancient China, many different materials were used to write on, such as animal bones, bronze ware, stones, wood, bamboo, and even silk. In the Western Han Dynasty, there was also a very early form of paper made from jute — a fibre that comes from plants. However, all of these materials were either difficult to use and store, or very expensive.",
+  "As the head officer of the palace workshop for the emperor in the Eastern Han Dynasty, Cai Lun became interested in trying to solve the problem. Different methods for creating something to write on were tried, but none were ideal. In his time, some kinds of bark — the outer part of trees — were used to make clothes. From past experiences, Cai Lun got the idea that bark, certain plants, and old clothes could be used to make a special material suitable to write on.",
+  "In the first step of Cai Lun's experiment, all the ingredients were mixed and boiled in water. Then, this material was beaten, cut up, and mixed with water again. Next, the liquid was poured over a bamboo screen, leaving just the fibre. Finally, this fibre was dried and pressed to form paper. To everyone's surprise, this paper was soft, light, easy to make and use, and most importantly, cheap. In 105 CE, Cai Lun showed his creation to the emperor. The emperor was very pleased and praised Cai Lun for his great work.",
+  "Later on, the papermaking technique not only speeded up the development of Chinese culture, but also changed civilizations around the world. It first spread to China's neighbouring countries and finally reached Europe through Arabic countries in the 12th century. When the use of paper and printing came together in later centuries, it led to a rapid increase in the number of books. This resulted in a new birth of knowledge, creating the world we have today."
+ ]},
  {title:"九上 U6 · Reaching for the Stars", zh:"奔向星辰 · Beyond Earth", paras:[
-  "Since the beginning of human history, people have looked up at the stars and wondered what they were like.",
-  "Many ancient cultures believed that these points of light were from gods or other mysterious worlds.",
-  "However, as technology and science developed, we learnt the truth about stars.",
-  "They are real places like our own sun, and they are farther away than anyone imagined. This raises the question: Can we visit the stars one day?"]},
+  "Since the beginning of human history, people have looked up at the stars and wondered what they were like. Many ancient cultures believed that these points of light were from gods or other mysterious worlds. However, as technology and science developed, we learnt the truth about stars. They are real places like our own sun, and they are farther away than anyone imagined. This raises the question: Can we visit the stars one day?",
+  "The man-made object which has travelled farthest from Earth is Voyager 1. This spacecraft was launched in 1977. In case Voyager 1 is found by alien life, a special record with sounds and pictures from Earth is carried on board. It shows who we are and where we are from. By 2025, Voyager 1 was over 25 billion kilometres from Earth, but that is still a long way from Earth's second-closest star, Proxima Centauri. That star is 4.2 light years away—about 40 trillion kilometres!",
+  "The challenge of visiting the stars gets even bigger for space flights with humans. The farthest that any human has travelled in space is only about 400,000 kilometres, to the far side of the moon. Time is a big problem. At present, even a journey to the planet Mars will take around six to nine months. What will the astronauts eat and drink during this period? And how about their health and safety? These problems grow when we talk about visiting another star. It might take hundreds of thousands of years to get there!",
+  "Scientists, however, believe that visiting the stars is not a completely wild dream. One idea is to have the astronauts sleep during their journey, like some animals do in winter. Another is to develop much faster spacecraft. While this is not possible right now, with nations and scientists cooperating with one another, there is hope that the necessary technology will be developed. Humans have photographed other galaxies, set foot on the moon, and even successfully landed rovers on Mars. It seems likely that one day we will reach the stars."
+ ]},
  {title:"九上 U7 · Chopin: A Great Inspiration", zh:"肖邦 · Feel the Rhythm", paras:[
-  "When the great composer Robert Schumann first heard a work which was written by young Chopin, he said, \"Hats off, gentlemen!",
-  "A genius!\" Frédéric Chopin (1810 — 1849) is considered one of the greatest musicians in history.",
-  "During his short lifetime, he was celebrated as one of the world's greatest pianists — even though he only gave around 30 concerts!",
-  "He was also a gifted composer who left behind more than 200 musical works. Chopin was born in a village in Poland.",
-  "He didn't attend music school until he was 16, but soon outdid his teachers. His parents sent him to Vienna in 1829 to widen his musical experience. By 1832, he had made his way to Paris, the city that he would call home for the rest of his life."]},
+  "When the great composer Robert Schumann first heard a work which was written by young Chopin, he said, \"Hats off, gentlemen! A genius!\"",
+  "Frédéric Chopin (1810—1849) is considered one of the greatest musicians in history. During his short lifetime, he was celebrated as one of the world's greatest pianists — even though he only gave around 30 concerts! He was also a gifted composer who left behind more than 200 musical works.",
+  "Chopin was born in a village in Poland. He didn't attend music school until he was 16, but soon outdid his teachers. His parents sent him to Vienna in 1829 to widen his musical experience. By 1832, he had made his way to Paris, the city that he would call home for the rest of his life.",
+  "Chopin was not only a great pianist, but also a respected piano teacher. He often told his students, \"Put all your soul into it! Play the way you feel!\" This is advice that is still followed by musicians today.",
+  "Polish folk music was a kind of music that some people looked down on at the time—it was seen as too simple and common. But it became an important characteristic of Chopin's music. His use of Polish folk music caused people to see it as a valuable art form.",
+  "His music also helped build a nation which was divided up by other countries. By using Polish folk music, Chopin seemed to be saying to the world, \"We are our own country with our own culture! We are our own people!\" Chopin's music encouraged his people and helped them keep going through years of difficulty. Today, the Polish people proudly think of Poland as the country of Chopin.",
+  "When Chopin died from ill health at 39, thousands of people travelled from faraway countries to attend his funeral. Today, people around the world still listen to his moving and often sad music. It is studied in music schools, played by pianists, heard in films and on TV, and loved by listeners young and old."
+ ]},
  {title:"九上 U8 · My Favourite Sports Event", zh:"北京双奥 · More than a Game", paras:[
-  "Good morning, everyone! Today, I'd like to talk about my favourite sports event.",
-  "Actually, when I used the word \"event\", I meant two events: the 2008 Summer Olympics and the 2022 Winter Olympics.",
-  "They were held in Beijing — the first city ever to host both the Summer and the Winter Olympics.",
-  "The most recent was the 2022 Winter Olympics. A total of nearly 2,900 athletes attended and competed in 109 events in seven Olympic winter sports.",
-  "There were many exciting moments. Nearly the whole world watched the fantastic figure skating and ski jumping competitions. I watched the freestyle skiing, and like everyone else, I fell in love with those brave and talented athletes. I also became a huge fan of the mascot, Bing Dwen Dwen."]},
+  "Good morning, everyone!",
+  "Today, I'd like to talk about my favourite sports event. Actually, when I used the word \"event\", I meant two events: the 2008 Summer Olympics and the 2022 Winter Olympics. They were held in Beijing—the first city ever to host both the Summer and the Winter Olympics.",
+  "The most recent was the 2022 Winter Olympics. A total of nearly 2,900 athletes attended and competed in 109 events in seven Olympic winter sports. There were many exciting moments. Nearly the whole world watched the fantastic figure skating and ski jumping competitions. I watched the freestyle skiing, and like everyone else, I fell in love with those brave and talented athletes. I also became a huge fan of the mascot, Bing Dwen Dwen.",
+  "And we shall not forget the amazing achievements in the 2008 Summer Olympics. I watched in wonder as Usain Bolt smiled his way across the finish line in the 100 metres, setting a new world record. Then I watched the drama of the shooting event. Du Li won her second Olympic gold medal, after the first one in 2004. Both were dramatic come-from-behind victories.",
+  "Hosting two Olympics brought challenges but also opportunities to Beijing. Both Games showed China's success in its reform and opening-up on the world stage. China's great achievements have gained worldwide attention. In both events, many volunteers and citizens helped out. They worked with pride to make sure that people from around the world had a pleasant stay.",
+  "Events like the Olympic Games build bridges between countries and form friendships between people. The purpose of the Olympics is to build relationships between people, to celebrate the Olympic spirit, and to bring people together for peace and harmony. This is shown in both the motto of the 2008 Olympics, \"One World, One Dream\", and the motto of the 2022 Olympics, \"Together for a Shared Future\". These mottos touch my heart quite deeply, as I'm sure they touch yours.",
+  "Thank you for listening!"
+ ]},
  {title:"九下 U1 · New Year Celebrations Around the World", zh:"世界各地的新年 · Let's Celebrate!", paras:[
-  "New Year is a wonderful time when family and friends come together to remember the old year and welcome the new one.",
-  "People all around the world celebrate New Year with music, special food, and fireworks.",
-  "In fact, they even do it at different times.",
-  "Let's look at how this festival is celebrated in some parts of the world."]},
+  "New Year is a wonderful time when family and friends come together to remember the old year and welcome the new one. People all around the world celebrate New Year with music, special food, and fireworks. In fact, they even do it at different times. Let's look at how this festival is celebrated in some parts of the world.",
+  "In the UK, many people gather in London on 31 December to see the famous Big Ben clock tower and count down to midnight, while millions watch it on TV. At midnight, they sing \"Auld Lang Syne\", a Scottish song, to remember friends and family. In the US, people have similar customs. A famous tradition is the dropping of a big ball in New York. Huge crowds gather in Times Square to watch this. When the ball reaches the bottom at exactly midnight, they all wish each other \"Happy New Year!\"",
+  "Chinese people consider the Spring Festival the most important. It is celebrated in January or February, and it is a time for everyone to say goodbye to the old year and give a warm welcome to the new one. There are lots of customs, such as sweeping out dust from houses, putting up couplets, setting off fireworks, and watching lion dances and dragon dances. One very important custom is for people to return home and reunite with their families. They especially enjoy the big family dinner on the eve of the Spring Festival. This is when grandparents, parents, and children come together to eat delicious food and express best wishes for the whole family.",
+  "In Egypt, people celebrate Sham El-Nessim in April to mark the beginning of spring. The name of the festival means \"smelling the breeze\". At this time, the weather becomes brighter, and the flowers and trees begin to show their colours. People paint eggs, which are symbols of new beginnings. They also go out to enjoy picnics, dance, sing, and watch plays at the theatre.",
+  "Although New Year celebrations are different throughout the world, something remains the same. In every country, it is a special time for people to spend time with family and friends and show hope for the coming year."
+ ]},
  {title:"九下 U2 · A Discovery That Shocked the World", zh:"三星堆 · A Look into the Past", paras:[
   "Among the many archaeological sites and museums throughout China, the Sanxingdui Museum in Guanghan, Sichuan Province, attracts millions of visitors from around the world every year.",
-  "Once visitors walk through the gates of the museum, they will be surprised by the amazing collection of cultural artefacts from the Bronze Age.",
-  "The ancient people of Sanxingdui lived by the Yangtze River more than 3,000 years ago.",
-  "However, people were not aware of them until the 20th century, when Sanxingdui was discovered.",
-  "Thousands of gold, bronze, ivory, and jade objects were found underground. The first big discoveries were in two pits in 1986. More than 1,000 artefacts were found and many were repaired, including the world-famous bronze tree, the huge mask, the bronze man, and the gold stick."]},
+  "Once visitors walk through the gates of the museum, they will be surprised by the amazing collection of cultural artefacts from the Bronze Age. The ancient people of Sanxingdui lived by the Yangtze River more than 3,000 years ago. However, people were not aware of them until the 20th century, when Sanxingdui was discovered. Thousands of gold, bronze, ivory, and jade objects were found underground.",
+  "The first big discoveries were in two pits in 1986. More than 1,000 artefacts were found and many were repaired, including the world-famous bronze tree, the huge mask, the bronze man, and the gold stick. More recently, in 2019, six more pits were found and dug in the area. More amazing artefacts were found in them, including some 3,000-year-old gold masks and bronze zun. By using modern technologies, researchers even found some remains of silk items. All the artefacts show that people from that era must have been highly skilled in metal work as well as carving. They might also have developed the skill of making silk.",
+  "The discovery of Sanxingdui shocked the world, and it has been called one of the world's greatest archaeological finds of the 20th century. It is especially mysterious as no writing has been found at the site, and the art style seems very different and unique. Historians think Sanxingdui gives important evidence for the study of the development of Chinese civilization.",
+  "For discoveries like Sanxingdui, it is never enough just to find the artefacts and their history. The Sanxingdui Museum has held exhibitions around the world. Visitors have all been amazed by these treasures. And now, with digital technology, the Sanxingdui Museum is looking for more ways to bring the past back to life. It aims to show more people these mysteries and to make young people more curious about history, the world, and more importantly, our human story."
+ ]},
  {title:"九下 U3 · Experiencing Chinese Calligraphy", zh:"中国书法 · A Taste of Art", paras:[
-  "Last weekend, a friend and I went to visit an art museum. We found many works of traditional Chinese calligraphy on show.",
-  "It was my first time to visit such an exhibition, and I was really excited.",
-  "Although I don't know much about Chinese calligraphy, I can see it everywhere in China.",
-  "It is in advertisements, on posters, and on buildings. Many homes have it on their walls or front doors.",
-  "You may even come across people writing calligraphy with water and a big brush on the ground in a park. I came to learn that calligraphy is viewed by Chinese people as one of the highest forms of art."]},
+  "Last weekend, a friend and I went to visit an art museum. We found many works of traditional Chinese calligraphy on show. It was my first time to visit such an exhibition, and I was really excited. Although I don't know much about Chinese calligraphy, I can see it everywhere in China. It is in advertisements, on posters, and on buildings. Many homes have it on their walls or front doors. You may even come across people writing calligraphy with water and a big brush on the ground in a park. I came to learn that calligraphy is viewed by Chinese people as one of the highest forms of art.",
+  "In the museum, my Chinese friend told me an interesting story about calligraphy. Wang Xizhi (303--361) was one of the best calligraphers in history. He once attended a party at the Orchid Pavilion. Every guest was expected to write a poem during the party. At the end of the party, Wang wrote the introduction to the poems. The next day, Wang looked at his calligraphy—the Lanting Xu (introduction to the poems written at the Orchid Pavilion)—and realized that it was his best calligraphy ever. He then tried to reproduce the calligraphy in the exact same style, but found it impossible. When he was at the party, he was very happy and relaxed. This made his calligraphy especially lively. People later said that the calligraphy in the Lanting Xu looked like a Chinese dragon at play.",
+  "It is a pity that the original version of the Lanting Xu has been lost, but it was copied and studied by many calligraphers. In fact, calligraphy students today still copy the Lanting Xu, along with other famous works in history. Doing so not only helps them to improve their own calligraphy, but also develops their artistic senses.",
+  "While I still don't understand enough about Chinese calligraphy, I have begun to see the beauty in it beyond the meaning of the words. As an art form, it is meant to inspire, to make us think, and to show our understanding of beauty."
+ ]},
  {title:"九下 U4 · The Yangtze River and Its Guardians", zh:"长江守护者 · Reduce, Reuse, Recycle", paras:[
-  "Every morning, 53-year-old Chen Ming walks 15 kilometres along the Yangtze River.",
-  "As he does so, he often stops to talk to the people picnicking beside the water or to watch the birds catch fish in the clear water.",
-  "While one might think that he is just out for exercise, he is actually working: Mr Chen is a \"Guardian of the River\".",
-  "His job is to walk along the river and make sure that no one is doing commercial fishing or polluting it."]},
+  "Every morning, 53-year-old Chen Ming walks 15 kilometres along the Yangtze River. As he does so, he often stops to talk to the people picnicking beside the water or to watch the birds catch fish in the clear water. While one might think that he is just out for exercise, he is actually working: Mr Chen is a \"Guardian of the River\". His job is to walk along the river and make sure that no one is doing commercial fishing or polluting it.",
+  "Mr Chen was not a \"Guardian of the River\" before. He grew up on the banks of the Yangtze River and used to be a fisherman, like his father. Back then, parts of the river were smelly and yellow because of the waste from factories, restaurants, and homes. Fishermen were also catching too many fish. As a result, the number of fish and plants in the river was dropping quickly.",
+  "The government took action to deal with the problem before it was too late. New wastewater disposal centres were built to clean the wastewater before it went into the river. Laws were made to stop new factories from being built near the river. Boats were sent out to clean up the rubbish. Finally, fishing was banned in the Yangtze River for 10 years from 2020. Mr Chen and other fishermen were given new jobs as guardians to protect the river.",
+  "At first, Mr Chen was not used to working on the riverbank. Now he feels happy because he has a good job and a steady income. He is also glad to see that the Yangtze River has returned to what it used to be like when he was a child, with a lot of fish swimming in the clear water and beautiful birds enjoying their life on the bank. He is proud of his job. \"Look there! That's my wife,\" Mr Chen said to the reporter. \"She has joined a river clean-up team, and we work together to protect our mother river. We must protect it for our future generations.\""
+ ]},
  {title:"九下 U5 · Graduation Ceremony Speech", zh:"毕业典礼演讲 · Open to New Beginnings", paras:[
-  "Good morning, students, teachers, and guests. Welcome to our junior high graduation ceremony!",
-  "To begin with, I would like to congratulate all the new graduates. You have worked a long time for this moment.",
-  "I remember meeting you when you first came here, full of energy and curiosity.",
-  "Today, I'm full of pride as I see a room filled with talented youths, full of hope for the future.",
-  "As you set out on your life's new journey, first, I would like to say, find your passion, and follow your dreams! Find what you really love, and put all your energy and effort into it. Turn your eyes to the stars and keep your feet on the ground."]}
+  "Good morning, students, teachers, and guests. Welcome to our junior high graduation ceremony! To begin with, I would like to congratulate all the new graduates. You have worked a long time for this moment. I remember meeting you when you first came here, full of energy and curiosity. Today, I'm full of pride as I see a room filled with talented youths, full of hope for the future.",
+  "As you set out on your life's new journey, first, I would like to say, find your passion, and follow your dreams! Find what you really love, and put all your energy and effort into it. Turn your eyes to the stars and keep your feet on the ground.",
+  "Second, never give up! After graduation, everybody will be entering different schools. No matter where you go, you will face new challenges. See every challenge as an opportunity: an opportunity to grow, to learn, and to succeed. So be brave and deal with your challenges through hard work. Always bear this in mind: Diligence leads to success in one's life. Hard work will not fail you.",
+  "Third, learn to be thankful. While you have worked hard to finish junior high school, you did not work alone. Many others have lent hands to help you, and they have worked equally hard to get you to this moment. These people—your parents, teachers, and friends—have helped make you who you are today. Always be thankful for their help. Cherish their love and care forever. Always remember who you are and where you came from.",
+  "Last but not least, the end of junior high is also the beginning of a new life. Give it your best shot, and have no regrets. I wish you all success, and I hope we will meet again one day!"
+ ]}
 ];
-/* 课文专有名词 / 词形变化补充词典（词库未收录时兜底） */
+/* 逐句中文对照：与每篇 paras 一一对应，跟读时可直接看意思 */
+const TEXT_ZH={
+ "九上 U1 · On the Fast Track":[
+  "2017 年，全长 480 公里的蒙巴萨—内罗毕新铁路正式通车。在此之前，肯尼亚主要港口蒙巴萨与首都内罗毕之间只有崎岖的公路和一条 1901 年建成的旧铁路；旧火车非常慢，从蒙巴萨到内罗毕要坐 10 个小时。",
+  "然而，在中国帮助下修建的新铁路，已把旅客往返两地的时间缩短到约 5 至 6 小时。如今每年有超过两百万人乘坐这条铁路。",
+  "当地肯尼亚人从新铁路中获益良多：一位政府工作人员说镇上这几年变化很大、人们富了起来；一位商人说火车方便又便宜，能准时到达、轻松谈成生意；铁路还让食品运输更容易，超市经理说过去要几百辆卡车，现在只要两三列火车，人们因此能吃到更多新鲜食物。",
+  "尽管中国和肯尼亚相距遥远，这条铁路展示了不同国家可以如何携手共建更美好的世界。"
+ ],
+ "九上 U2 · The Inspiring Seed Scientist":[
+  "2017 年 9 月 25 日，中国教授钟扬因车祸去世的消息震惊了科学界。这位备受尊敬的生物学家一生都在研究植物与种子，多年来为中国种子库收集了许多重要种子；这些种子库保护包括粮食作物在内的各类植物种子，确保重要植物不会永远从世界上消失。",
+  "钟扬生于 1964 年，从小就对所研究的事物怀有热爱与好奇。他 15 岁就考上大学，学的是无线电工程，后来对植物产生兴趣；成为复旦大学教授后，植物尤其是种子的研究成了他一生的重心。",
+  "种子库需要收录尽可能多种类的种子。当钟扬发现西藏种子研究不足时，便亲自去采集；2001 年起他奔走于西藏，冒着严寒与高海拔，有时生病也坚持工作。",
+  "他深知重要的工作要让更多人参与，于是启动项目培养本地学生做野外研究、成为科学家。他和团队共采集了约 1000 种植物、4000 多万颗种子，为世界提供了大量关于中国植物的新信息。",
+  "钟扬留下的不只是庞大的种子收藏，他对事业与研究的爱延续在学生身上。他曾说：\"我的学生会继续走在科学探索的路上，我们采集的种子也许会在几百年后发芽。\""
+ ],
+ "九上 U3 · How to Become a Successful Learner":[
+  "每个人都有学习的能力。研究学习科学的专家会告诉你，任何人都能成为成功的学习者；可惜很多学生没有意识到这一点，因而学习吃力。",
+  "研究表明，成为成功学习者的第一把钥匙是「成长型思维」：相信自己，设定目标、采取行动、直面挑战。有这种思维的人把错误看作学习机会，因为错误教会我们如何改进。",
+  "研究还表明练习很重要：练得越多学得越好，练新的、难的东西效果最佳。有时向老师或教练求教也很关键，他们能指出正确的练法并给出反馈和建议。",
+  "此外，和认真学习的同学在一起，学得更多：一是彼此容易互相学习，二是互相激励做得更好，这已被证明能促进学习者成长。",
+  "成功的学习者还会用能找到的最好材料。21 世纪这意味着新技术与资源，而不只是课本；网上材料太多，所以要认真思考、明智选择学什么和怎么学，善用最好的工具高效学习。",
+  "最后，成功的学习者把学习当作日常生活的一部分，离开学校、甚至年老后也坚持。在学习的路上按自己的节奏走、享受过程，别灰心；前路或许漫长、有山谷也有高山，但同样藏着宝藏，你会在这场有学习的人生里找到更多快乐。"
+ ],
+ "九上 U4 · How to Boost Your Memory":[
+  "想提高记忆力吗？首先要弄懂记忆是怎么工作的。",
+  "记忆主要分两种：短时记忆和长时记忆。短时记忆帮你记住只短暂需要的东西，比如打电话时的号码；长时记忆则能记几天、几年甚至一辈子。所以真正的问题是：怎样让学到的东西进入长时记忆？用一些巧妙的记忆技巧加上健康生活，效果会很明显，一起来看。",
+  "第一，集中注意力。但细节未必都能记住，所以试着记笔记、写下要点——记住一段概要总比记住每个词容易。",
+  "第二，不用就会忘。复习得越多越可能记住，但也别把脑子累坏：学 40 分钟就休息一下，也可以和别人讨论或讲给别人听来复习。",
+  "第三种方法是善用感官：用表格、图表、思维导图把信息变成图像，也可以把信息编成故事、像电影一样在脑中放映；听录音材料同样很有效。",
+  "最后同样重要的是，保持健康来提升记忆力。",
+  "· 睡好：睡觉时大脑在整理记忆，睡眠差会让新信息更难进入长时记忆。· 吃好：大脑需要食物就像引擎需要燃料，健康饮食让大脑转得更好。· 运动：健康活跃的身体同时提升记忆与思维，还能减轻压力和焦虑。",
+  "书里和网上还有更多记忆技巧，多试几种找到最适合自己的，你的记忆力一定会提高！"
+ ],
+ "九上 U5 · An Invention That Changed the World":[
+  "能想象一个没有书、报纸和杂志的世界吗？这些都依赖同一项发明——造纸术。比任何其他发明都更甚，是它促成了信息的快速传播，塑造了我们的现代世界。",
+  "中国古代用来写字的材料很多：兽骨、青铜器、石头、木头、竹片甚至丝绸；西汉时还有一种用黄麻（植物纤维）做的早期纸。但这些材料要么难用难存，要么非常昂贵。",
+  "东汉时，蔡伦作为皇室作坊的主管，一心想解决这个问题。人们试过各种做书写材料的方法都不理想。当时有些树皮（树的外层）被用来做衣服，蔡伦由经验想到：树皮、某些植物和旧衣服可以做成适合书写的特殊材料。",
+  "实验第一步把原料混合、用水煮沸，再捣碎、切碎、重新兑水；接着把液体浇在竹帘上，只留下纤维；最后把纤维晾干压成纸。出人意料的是，这种纸柔软、轻便、好造好用，最重要的是便宜。公元 105 年蔡伦把成果呈给皇帝，皇帝非常高兴并嘉奖了他。",
+  "后来造纸术不仅加快了中国文化的发展，也改变了世界文明：先传到周边国家，12 世纪经阿拉伯国家传入欧洲。再往后纸张与印刷结合，书籍数量激增，带来知识的新生，造就了今天的世界。"
+ ],
+ "九上 U6 · Reaching for the Stars":[
+  "自人类历史开端，人们就仰望星空、猜想星星是什么样。许多古文明认为这些光点来自神明或神秘世界；但随着科技与科学发展，我们知道了真相：恒星是像太阳一样的真实天体，远得超出任何人的想象。于是问题来了：有一天我们能去星星那儿吗？",
+  "离地球最远的人造物体是「旅行者 1 号」，1977 年发射；为防被外星生命发现，船上带着记录地球声音与图像的特殊唱片，说明我们是谁、来自哪里。到 2025 年它已飞出 250 亿公里，可离地球第二近的恒星比邻星仍很遥远——4.2 光年，约 40 万亿公里！",
+  "载人探星的难度更大：人类到过的最远处不过是月球背面约 40 万公里。时间是大问题，现在去火星也要六七到九个月，宇航员这期间吃什么喝什么？健康与安全怎么办？若要飞往另一颗恒星，可能要几十万年！",
+  "不过科学家认为探星并非完全异想天开：一是让宇航员像冬眠动物那样在旅途中沉睡，二是造出快得多的飞船。虽然现在还做不到，但各国与科学家携手合作，所需技术有望被开发出来。人类已拍下其他星系、登上月球、把探测车送上火星，终有一天抵达星辰似乎并非不可能。"
+ ],
+ "九上 U7 · Chopin: A Great Inspiration":[
+  "大作曲家罗伯特·舒曼第一次听到年轻肖邦的作品时说：\"先生们，脱帽致敬！一位天才！\"",
+  "弗雷德里克·肖邦（1810—1849）被视为史上最伟大的音乐家之一。短暂一生中，尽管只开过约 30 场音乐会，他仍被推崇为世界最伟大的钢琴家之一，也是留下 200 多部作品的天才作曲家。",
+  "肖邦生于波兰一个村庄，16 岁才进音乐学校，却很快超过老师。1829 年父母送他去维也纳开阔音乐眼界；到 1832 年他来到巴黎，并把这座城市当作余生的家。",
+  "肖邦不仅是伟大钢琴家，也是受尊敬的钢琴教师。他常对学生说：\"把全部灵魂放进去！按你的感受去弹！\"这句忠告至今仍被音乐家奉行。",
+  "波兰民间音乐当时被一些人看不起，觉得太简单、太普通，却成了肖邦音乐的重要特色；正因他的运用，人们开始把它看作珍贵的艺术形式。",
+  "他的音乐还帮助凝聚一个被列强瓜分的国家。借波兰民间音乐，肖邦仿佛向世界宣告：\"我们有自己的国家、自己的文化！我们是自己的人民！\"他的音乐鼓舞同胞走过艰难岁月；今天波兰人自豪地称波兰为「肖邦的国度」。",
+  "肖邦 39 岁因病去世时，数千人从遥远国度赶来参加葬礼。如今全世界仍在听他动人而常带忧伤的音乐：音乐院校研究它、钢琴家演奏它、影视里听到它，老少听众都爱它。"
+ ],
+ "九上 U8 · My Favourite Sports Event":[
+  "大家早上好！",
+  "今天我想聊聊我最喜欢的体育盛事。其实我说的「盛事」是两场：2008 年夏季奥运会和 2022 年冬季奥运会，都在北京举办——它是史上第一座既办夏奥又办冬奥的城市。",
+  "最近的一场是 2022 年冬奥会：近 2900 名运动员参加 7 个大项 109 个小项的角逐，精彩瞬间不断。全世界几乎都在看花样滑冰和跳台滑雪；我看了自由式滑雪，和大家一样爱上了那些勇敢又有天赋的运动员，也成了吉祥物冰墩墩的超级粉丝。",
+  "2008 年夏奥会的惊人成就同样不该忘记：我惊叹地看着博尔特笑着冲过百米终点、刷新世界纪录，又看了射击的戏剧性一幕——杜丽继 2004 年之后夺得个人第二枚奥运金牌，两次都是惊心动魄的逆转。",
+  "举办两届奥运给北京带来挑战也带来机遇。两届赛事都在世界舞台上展示了中国改革开放的成就，引来全球瞩目；众多志愿者和市民自豪地帮忙，让来自世界各地的人住得舒心。",
+  "奥运会这样的盛事在国家间架桥、在人与人之间结下友谊。奥运的宗旨是建立人与人的联系、弘扬奥运精神、为和平与和谐把人们聚在一起：2008 年「同一个世界，同一个梦想」与 2022 年「一起向未来」两个口号都说明了这一点，也深深打动了我，相信也打动了你。",
+  "谢谢聆听！"
+ ],
+ "九下 U1 · New Year Celebrations Around the World":[
+  "新年是亲友团聚、辞旧迎新的美好时刻。世界各地用音乐、特色食物和烟花庆祝新年，甚至连庆祝的时间都不一样。来看看世界上一些地方怎么过这个节日。",
+  "在英国，12 月 31 日许多人聚到伦敦看大本钟倒计时，还有数百万人守在电视前；午夜时唱起苏格兰歌曲《友谊地久天长》怀念亲友。美国习俗类似，著名传统是纽约落球仪式：人群聚集时代广场，球在午夜整点落到底时，大家互道「新年快乐！」",
+  "中国人把春节看得最重。它在一月或二月，是告别旧岁、喜迎新春的日子：扫尘、贴春联、放烟花、看舞龙舞狮；最重要的习俗是回家团圆，尤其享受除夕的年夜饭——祖孙三代围坐吃美食，为全家送上祝福。",
+  "埃及人在四月过「闻风节」(Sham El-Nessim) 迎接春天，节名意为「闻微风」。此时天气转晴、花木开始显出色彩；人们画彩蛋象征新生，也出门野餐、歌舞、去剧院看戏。",
+  "虽然世界各地新年庆祝方式不同，但有一样始终相同：在每个国家，这都是与家人朋友相聚、寄托来年希望的特殊时刻。"
+ ],
+ "九下 U2 · A Discovery That Shocked the World":[
+  "在中国众多考古遗址与博物馆中，四川广汉的三星堆博物馆每年吸引数百万来自世界各地的游客。",
+  "一走进展馆大门，游客就会被青铜时代令人惊叹的文物收藏所震撼。三星堆古人三千多年前生活在长江边，但直到 20 世纪三星堆被发现，人们才知道他们；地下出土了成千上万件金、青铜、象牙和玉器。",
+  "1986 年两个祭祀坑带来首批重大发现：出土并修复了 1000 多件文物，包括举世闻名的青铜神树、巨型面具、青铜大立人和金杖。2019 年又发现并发掘了六个坑，出土约 3000 年前的金面具、青铜尊等更惊人的文物；借现代技术，研究者甚至发现了丝绸残迹。所有文物说明那个时代的人金属加工与雕刻技艺高超，可能也已掌握制丝。",
+  "三星堆的发现震惊世界，被称为 20 世纪最伟大的考古发现之一。它格外神秘：遗址中没有发现文字，艺术风格又非常独特；历史学家认为它为研究中华文明的发展提供了重要证据。",
+  "对三星堆这样的发现，只挖出文物、弄清历史远远不够。三星堆博物馆已在世界各地办展，观众无不为之惊叹；如今借助数字技术，博物馆正寻找更多让过去「活起来」的方式，想把这些奥秘展示给更多人，也让年轻人对历史、世界，更重要的是对我们人类的故事更好奇。"
+ ],
+ "九下 U3 · Experiencing Chinese Calligraphy":[
+  "上周末我和朋友去了一家艺术博物馆，看到许多中国传统书法作品展出。第一次看这样的展览，我很兴奋。虽然对中国书法懂得不多，但在中国它随处可见：广告、海报、建筑上都有，很多人家把它挂在墙上或贴在大门上，公园里甚至能见到人用大笔蘸水在地上写。我由此了解到，中国人把书法视为最高的艺术形式之一。",
+  "馆里中国朋友给我讲了个有趣的故事：王羲之（303—361）是史上最好的书法家之一，一次在兰亭参加聚会，每位客人都要作诗，散席时他写了诗集的序。第二天他再看自己的字——《兰亭序》——才意识到这是平生最好的书法，想以完全相同的风格再写一遍却做不到。聚会时他轻松愉快，字才格外灵动；后人说《兰亭序》的字像一条嬉戏的中国龙。",
+  "可惜《兰亭序》真迹已失传，但历代书法家不断临摹研究。今天学书法的人仍要临《兰亭序》和其他名作，这既提高书法水平，也培养艺术感受力。",
+  "虽说我对中国书法仍了解不深，但已开始看见文字含义之外的美。作为一种艺术，它用来启发人、引人思考，并展现我们对美的理解。"
+ ],
+ "九下 U4 · The Yangtze River and Its Guardians":[
+  "每天清晨，53 岁的陈明都要沿长江走 15 公里。他常停下来和水边野餐的人聊几句，或看鸟儿在清澈的水里捕鱼。别以为他只是锻炼——他其实在上班：陈师傅是「长江守护者」，职责就是沿江巡查，确保没人非法捕捞或污染河水。",
+  "陈师傅以前并不是守护者。他在长江边长大的，和父亲一样曾是渔民。那时工厂、餐馆和住家排的废物让部分江段发黄发臭，渔民又捕得太多，江里的鱼和水生植物数量急剧下降。",
+  "政府及时出手：新建污水处理中心，废水净化后再入江；立法禁止在江边新建工厂；派船清理垃圾；最后自 2020 年起长江禁渔 10 年。陈师傅和其他渔民被安排为守护者，转岗保护长江。",
+  "起初他不习惯在岸上工作，如今却很开心：有好工作、有稳定收入，更欣喜地看到长江变回儿时的模样——清水里鱼群游动，岸边美丽的鸟儿自在生活。他为自己的工作自豪。\"看那儿！那是我爱人，\"他对记者说，\"她加入了护河清洁队，我们一起守护母亲河，为了子孙后代也必须护好它。\""
+ ],
+ "九下 U5 · Graduation Ceremony Speech":[
+  "同学们、老师们、各位来宾，早上好！欢迎参加我们的初中毕业典礼。首先祝贺所有毕业生，你们为这一刻努力了很久。还记得你们刚来时充满活力与好奇；今天看到满堂才华横溢、满怀希望的年轻人，我无比自豪。",
+  "踏上人生新旅程之际，第一句想说的是：找到热爱，追随梦想！找到真正喜欢的事，把全部精力投入进去；仰望星空，同时脚踏实地。",
+  "第二，永不放弃！毕业后大家将进入不同学校，无论去哪里都会遇到新挑战。把每个挑战都看成成长、学习、成功的机会，勇敢些，用努力去应对。请始终记住：勤勉通向人生的成功，努力不会辜负你。",
+  "第三，学会感恩。你为完成初中学业付出了努力，但并非独自前行：许多人伸出援手，同样辛苦地陪你走到这一刻——父母、老师、朋友，是他们塑成了今天的你。永远感激他们的帮助，珍惜他们的爱与关怀，永远记得自己是谁、来自哪里。",
+  "最后同样重要的是，初中结束也是新生活的开始。全力以赴，不留遗憾。祝大家一切顺利，希望有一天我们还能再见！"
+ ]
+};
 const TEXT_GLOSS={
  "of": "prep. …的",
  "a": "art. 一个",
@@ -3983,7 +4158,30 @@ const TEXT_GLOSS={
 const REC_SECONDS=90;
 const TEXT_RATE=0.7;   /* 课文示范默认慢速 */
 function textTokens(t){ return (String(t).match(/[A-Za-z']+/g)||[]).map(x=>x.toLowerCase().replace(/'/g,'')); }
-function textFull(t){ return t.paras.join(' '); }
+/* 课文全文较长，按教材自然段切成几次跟读，每次约 120 词，90 秒能读完 */
+const PART_MAX_WORDS=120;
+const _partCache=new WeakMap();
+function textParts(t){
+  if(_partCache.has(t)) return _partCache.get(t);
+  const parts=[]; let from=0, sum=0;
+  t.paras.forEach((p,i)=>{
+    const n=textTokens(p).length;
+    if(sum+n>PART_MAX_WORDS&&i>from){ parts.push({from,to:i}); from=i; sum=0; }
+    sum+=n;
+  });
+  if(from<t.paras.length) parts.push({from,to:t.paras.length});
+  const res=parts.length?parts:[{from:0,to:t.paras.length}];
+  _partCache.set(t,res);
+  return res;
+}
+function textPartIdx(t){
+  const n=textParts(t).length;
+  const v=(typeof unitState.textPart==='number')?unitState.textPart:0;
+  return clamp(v,0,n-1);
+}
+function partRange(t){ return textParts(t)[textPartIdx(t)]; }
+function partParas(t){ const r=partRange(t); return t.paras.slice(r.from,r.to); }
+function textFull(t){ return partParas(t).join(' '); }
 function textWords(t){ return textTokens(textFull(t)); }
 function wordSim(a,b){ return clamp(1-letterAlign(a,b).dist/Math.max(a.length,b.length,1),0,1); }
 /* 词级对齐：读对 / 相似但不准（发音有问题）/ 完全不同或漏读（读错） */
@@ -4008,15 +4206,41 @@ function alignTextWords(target,heard){
   }
   return states;
 }
+/* 只渲染「本次」的段落，每段一张卡：英文在上、中文在下，段间留白 */
 function renderTextBody(t,states){
-  let k=0;
-  $('txBody').innerHTML=t.paras.map(p=>'<div class="para">'+p.split(/([A-Za-z']+)/g).map(seg=>{
-    if(/^[A-Za-z']+$/.test(seg)){
-      const cls=states?states[k]:''; k++;
-      return '<span class="tw '+cls+'" data-w="'+escapeHtml(seg.toLowerCase().replace(/'/g,''))+'" title="点一下：看词性/中文并听读音">'+escapeHtml(seg)+'</span>';
-    }
-    return escapeHtml(seg);
-  }).join('')+'</div>').join('');
+  const zh=TEXT_ZH[t.title]||[];
+  const r=partRange(t);
+  let pk=0;
+  $('txBody').innerHTML=t.paras.slice(r.from,r.to).map((p,i)=>{
+    const body=p.split(/([A-Za-z']+)/g).map(seg=>{
+      if(/^[A-Za-z']+$/.test(seg)){
+        const cls=states?(states[pk]||''):''; pk++;
+        return '<span class="tw '+cls+'" data-w="'+escapeHtml(seg.toLowerCase().replace(/'/g,''))+'" title="点一下：看词性/中文并听读音">'+escapeHtml(seg)+'</span>';
+      }
+      return escapeHtml(seg);
+    }).join('');
+    const z=zh[r.from+i];
+    return '<div class="para-card"><span class="para-no">第 '+(r.from+i+1)+' 段</span>'
+      +'<div class="para">'+body+'</div>'
+      +(z?'<div class="para-zh">'+escapeHtml(z)+'</div>':'')+'</div>';
+  }).join('');
+}
+function renderPartUI(){
+  const t=TEXTS[textIdx()], parts=textParts(t), cur=textPartIdx(t);
+  const r=parts[cur];
+  const words=textWords(t).length;
+  $('txPartInfo').textContent='本课共 '+parts.length+' 次 · 第 '+(cur+1)+' 次 · 只显示本次（第 '+(r.from+1)+'–'+r.to+' 段，约 '+words+' 词）';
+  $('txPartPrev').disabled=(cur===0);
+  $('txPartNext').disabled=(cur===parts.length-1);
+  $('txPartBar').style.display=(parts.length>1)?'flex':'none';
+}
+function setTextPart(delta){
+  const t=TEXTS[textIdx()], n=textParts(t).length;
+  const cur=clamp(textPartIdx(t)+delta,0,n-1);
+  if(cur===textPartIdx(t)) return;
+  unitState.textPart=cur; save();
+  renderText(); if(autoOn('text')) playText();
+  toast('📖 第 '+(cur+1)+'/'+n+' 次跟读');
 }
 /* ===== 点课文单词：弹词性 + 中文 + 朗读 ===== */
 function stemCandidates(w){
@@ -4105,7 +4329,7 @@ function renderText(){
   const t=TEXTS[textIdx()];
   $('textSel').value=String(textIdx());
   $('txTitle').textContent=t.title; $('txZh').textContent=t.zh;
-  renderTextBody(t,null);
+  renderPartUI(); renderTextBody(t,null);
   $('txScore').innerHTML=''; $('txErrors').textContent=''; $('txHeard').textContent='';
   textHeard=''; textPhase='idle'; renderTextStatus(); updateTextBest();
 }
@@ -4194,8 +4418,8 @@ function textSelfRate(good){
 function gotoText(delta){
   stopTextRec(); clearTextPlayTimer(); stopSpeak();
   const n=(textIdx()+delta+TEXTS.length)%TEXTS.length;
-  unitState.textIdx=n; save();
-  renderText(); playText();
+  unitState.textIdx=n; unitState.textPart=0; save();
+  renderText(); if(autoOn('text')) playText();
   toast('📖 已切到「'+TEXTS[n].title+'」');
 }
 function initTextSel(){
@@ -4204,8 +4428,8 @@ function initTextSel(){
   sel.value=String(textIdx());
   sel.addEventListener('change',e=>{
     stopTextRec(); clearTextPlayTimer(); stopSpeak();
-    unitState.textIdx=clamp(+e.target.value,0,TEXTS.length-1); save();
-    renderText(); playText();
+    unitState.textIdx=clamp(+e.target.value,0,TEXTS.length-1); unitState.textPart=0; save();
+    renderText(); if(autoOn('text')) playText();
   });
 }
 $('txPlay').addEventListener('click',()=>playText());
@@ -4216,6 +4440,8 @@ $('txSelfOk').addEventListener('click',()=>textSelfRate(true));
 $('txSelfNo').addEventListener('click',()=>textSelfRate(false));
 $('txPrev').addEventListener('click',()=>gotoText(-1));
 $('txNext').addEventListener('click',()=>gotoText(1));
+$('txPartPrev').addEventListener('click',()=>setTextPart(-1));
+$('txPartNext').addEventListener('click',()=>setTextPart(1));
 
 /* ================= 清空错题本 ================= */
 $('clearWrongBtn').addEventListener('click',()=>{
@@ -4245,38 +4471,64 @@ function init(){
   else setTimeout(()=>{ if(!pickVoice()){ showVoiceBanner(); } },1800);
 }
 
-/* ================= 开场动画 ================= */
+/* ================= 开场动画：iOS 开机风 ================= */
 (function(){
   try{
-    const intro=document.getElementById('intro');
-    /* A B C 依次手写：每笔按真实长度描出，无手、无笔，笔画自己长出来 */
-    const delays=[0.42,0.82, 1.42,1.76,2.08, 2.62];
-    document.querySelectorAll('.hw-path').forEach((path,i)=>{
-      let len=600; try{ len=path.getTotalLength(); }catch(e){}
-      path.style.setProperty('--len', Math.ceil(len)+2);
-      path.style.setProperty('--delay', delays[i]+'s');
-      path.style.setProperty('--dur', (i===5?0.78:0.6)+'s');
-      path.classList.add('write');
-    });
-    const bubbles=['hello','dream','future','brave','smile','world','music','light','happy','study','trust','spark','energy','quest','glow'];
-    for(let i=0;i<16;i++){
-      const b=document.createElement('div');
-      b.className='intro-bubble';
-      b.textContent=bubbles[i%bubbles.length];
-      b.style.fontSize=(14+Math.random()*26)+'px';
-      b.style.left=(Math.random()*92)+'%';
-      b.style.animationDuration=(7+Math.random()*8)+'s';
-      b.style.animationDelay=(-Math.random()*10)+'s';
-      intro.appendChild(b);
+    const intro=document.getElementById('intro'); if(!intro) return;
+    /* 开机音效：Web Audio 合成一段柔和上升和弦，不依赖外部音频文件 */
+    let bootCtx=null, bootPlayed=false;
+    function getBootCtx(){
+      if(!bootCtx){
+        const AC=window.AudioContext||window.webkitAudioContext;
+        if(AC) bootCtx=new AC();
+      }
+      return bootCtx;
     }
+    function fireBoot(ctx){
+      bootPlayed=true;
+      try{
+        const t0=ctx.currentTime+0.015;
+        const master=ctx.createGain();
+        master.gain.setValueAtTime(0.0001,t0);
+        master.gain.linearRampToValueAtTime(0.17,t0+0.22);
+        master.gain.exponentialRampToValueAtTime(0.0001,t0+2.1);
+        master.connect(ctx.destination);
+        [261.63,329.63,392.00,523.25,659.25].forEach((f,i)=>{
+          const o=ctx.createOscillator(), g=ctx.createGain(), at=t0+i*0.14;
+          o.type='sine';
+          o.frequency.setValueAtTime(f*0.992,at);
+          o.frequency.exponentialRampToValueAtTime(f,at+0.4);
+          g.gain.setValueAtTime(0.0001,at);
+          g.gain.linearRampToValueAtTime(0.52/(1+i*0.2),at+0.09);
+          g.gain.exponentialRampToValueAtTime(0.0001,t0+2.05);
+          o.connect(g); g.connect(master);
+          o.start(at); o.stop(t0+2.2);
+        });
+        /* 叠一层很轻的高次泛音，让声音更接近开机音的明亮质感 */
+        const o2=ctx.createOscillator(), g2=ctx.createGain();
+        o2.type='triangle'; o2.frequency.setValueAtTime(1046.5,t0+0.5);
+        g2.gain.setValueAtTime(0.0001,t0+0.5);
+        g2.gain.linearRampToValueAtTime(0.035,t0+0.75);
+        g2.gain.exponentialRampToValueAtTime(0.0001,t0+2.05);
+        o2.connect(g2); g2.connect(master); o2.start(t0+0.5); o2.stop(t0+2.2);
+      }catch(e){}
+    }
+    function playBootSound(){
+      const ctx=getBootCtx(); if(!ctx) return;
+      if(ctx.state==='running'){ if(!bootPlayed) fireBoot(ctx); }
+      else { try{ ctx.resume().then(()=>{ if(!bootPlayed) fireBoot(ctx); }).catch(()=>{}); }catch(e){} }
+    }
+    playBootSound();   /* 先试着在渐亮时响；浏览器拦截则在首次按键时响 */
     let done=false;
     function leave(){
       if(done) return; done=true;
+      playBootSound();  /* 用户手势中，一定能出声 */
       intro.classList.add('leaving');
       setTimeout(()=>intro.classList.add('hidden'),850);
     }
+    document.addEventListener('keydown',leave);
     intro.addEventListener('click',leave);
-    setTimeout(leave,5600);
+    intro.addEventListener('touchstart',leave,{passive:true});
   }catch(e){
     const el=document.getElementById('intro'); if(el) el.classList.add('hidden');
   }
@@ -4294,12 +4546,14 @@ function init(){
         stopSpeak();
         if(m==='read') stopAuto();
         if(m==='speak'){ speakFlowReset(); speakPhase='idle'; renderSpeakStatus(); }
+        if(m==='text'){ clearTextPlayTimer(); textPhase='idle'; renderTextStatus(); }
         return;
       }
       /* 打开：只有当前正处在这个板块时才立刻读一次，不干扰别的板块 */
       if(unitState.mode!==m) return;
       if(m==='read'||m==='listen'){ const w=curWord(m); if(w) speak(w.w); }
       else if(m==='speak'){ startRound(); }
+      else if(m==='text'){ playText(); }
     });
   });
 })();
